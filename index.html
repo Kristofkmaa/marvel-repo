@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rattrapage Doomsday</title>
+<meta name="claude:search" content="Checklist pour rattraper les films et séries Marvel avant Avengers: Doomsday, avec note IMDb, importance de chaque titre et progression sauvegardée. On coche ce qu'on a vu, on choisit un parcours express, conseillé ou complet, et on voit le temps restant. Thème sombre vert et rouge, liste par phase du MCU, comme une watchlist ou un guide de visionnage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0f0d;--sf:#141b17;--sf2:#1b241f;--ln:#2a3530;--ink:#eef3ef;--mu:#a3aea7;--doom:#2f7a46;--doom2:#58c27a;--red:#e8323a;--steel:#9aa5a0;--dim:#56605a;--gold:#f2c94c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--doom2);outline-offset:2px}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* Hero */
+header.band{background:radial-gradient(120% 140% at 85% -10%,#1f5a35 0%,#10291b 45%,var(--bg) 100%);border-bottom:1px solid var(--ln)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(34px,6vw,52px);letter-spacing:.01em}
+.sub{margin:10px 0 0;color:var(--mu);max-width:62ch}
+.sub b{color:var(--ink)}
+.seg{display:inline-flex;background:#0a120e;border:1px solid var(--ln);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:9px;min-height:44px;padding:6px 14px;cursor:pointer;color:var(--mu);font-weight:600;line-height:1.15;text-align:left}
+.seg button small{display:block;font-weight:500;font-size:13px;opacity:.85}
+.seg button[aria-pressed=true]{background:var(--doom);color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:26px}
+.fig{background:rgba(10,18,14,.6);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.fig span{display:block;color:var(--mu);font-size:14px}
+.fig b{font:700 clamp(28px,4vw,40px)/1.1 Oswald,Impact,sans-serif}
+.fig b em{font-style:normal;color:var(--mu);font-size:.6em}
+.next{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--red);border-radius:14px;padding:12px 14px}
+.next .t{flex:1 1 240px}
+.next .t span{color:var(--mu);font-size:14px;display:block}
+.next .t a{color:var(--ink);font-weight:600;font-size:18px;text-decoration:none}
+.next .t a:hover{text-decoration:underline}
+.strip{display:flex;gap:2px;height:30px;margin:22px 0 8px;border-radius:8px;overflow:hidden;background:#0a120e;border:1px solid var(--ln);padding:3px}
+.strip i{flex-basis:0;border-radius:3px;background:var(--sf2);cursor:pointer;opacity:.28;transition:opacity .15s}
+.strip i.v{opacity:1}
+.strip i.i4{background:var(--red)}.strip i.i3{background:var(--doom2)}.strip i.i2{background:var(--steel)}.strip i.i1{background:var(--dim)}
+.cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mu);font-size:14px;margin:0 0 20px}
+
+/* Barre d'outils */
+.tools{background:rgba(11,15,13,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--ln);padding-block:10px}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.tools input[type=search],.tools select{min-height:44px;font-size:16px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 12px}
+.tools input[type=search]{flex:1 1 200px}
+.tg{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;cursor:pointer;user-select:none}
+.tg input{width:18px;height:18px;accent-color:var(--doom2)}
+
+/* Liste */
+main.band{padding-top:12px}
+ul.list{list-style:none;margin:0;padding:0}
+.grp{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:26px 4px 10px;border-bottom:2px solid var(--ln);margin-bottom:8px}
+.grp h2{font-size:clamp(22px,3vw,28px)}
+.grp span{color:var(--mu);font-size:14px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:6px 14px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px 12px 8px;margin:8px 0;transition:background .15s,opacity .15s}
+.row.v{background:#101713;opacity:.72}
+.row.v h3{text-decoration:line-through;text-decoration-color:var(--doom2);text-decoration-thickness:2px}
+.row.hl{box-shadow:0 0 0 2px var(--red)}
+.chk{display:grid;place-items:center;width:44px;height:44px;cursor:pointer}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk span{width:30px;height:30px;border-radius:8px;border:2px solid var(--steel);display:grid;place-items:center;transition:background .12s,border-color .12s}
+.chk input:checked+span{background:var(--doom2);border-color:var(--doom2)}
+.chk input:checked+span::after{content:"";width:9px;height:16px;border:solid #06140b;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.chk input:focus-visible+span{outline:3px solid var(--doom2);outline-offset:3px}
+.row h3{font-size:20px;font-weight:500;letter-spacing:.01em;padding-top:8px}
+.meta{margin:4px 0 0;color:var(--mu);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.dp{border:1px solid #3a6ea5;color:#9cc4ef;border-radius:999px;padding:0 8px;font-size:13px;white-space:nowrap}
+.why{margin:6px 0 0;font-size:16px;max-width:70ch}
+.side{display:flex;flex-direction:column;align-items:end;gap:8px;padding-top:8px}
+.lvl{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;white-space:nowrap}
+.lvl i{width:6px;height:16px;border-radius:2px;background:var(--ln)}
+.i4 .lvl{color:var(--red)}.i3 .lvl{color:var(--doom2)}.i2 .lvl{color:var(--steel)}.i1 .lvl{color:var(--mu)}
+.i4 .lvl i:nth-child(-n+4),.i3 .lvl i:nth-child(-n+3),.i2 .lvl i:nth-child(-n+2),.i1 .lvl i:nth-child(1){background:currentColor}
+.imdb{display:inline-flex;align-items:baseline;gap:6px;font-size:13px;color:var(--mu);white-space:nowrap}
+.imdb b{font:700 20px/1 Oswald,Impact,sans-serif;color:var(--gold)}
+.imdb.na b{color:var(--mu)}
+.empty{color:var(--mu);padding:30px 4px}
+.goal{margin:28px 0 8px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px 14px;align-items:center;background:linear-gradient(100deg,#3a0d10,#14201a 70%);border:1px solid #5b1c20;border-radius:16px;padding:18px 16px 18px 8px}
+.goal h3{font-size:clamp(24px,3.4vw,32px)}
+.goal p{margin:4px 0 0;color:var(--mu)}
+
+/* Pied */
+footer.band{border-top:1px solid var(--ln);background:#090c0b}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+footer h2{font-size:20px;margin-bottom:8px}
+footer p{margin:6px 0;color:var(--mu);font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ln);background:var(--sf2);cursor:pointer;font-weight:600}
+.btn.p{background:var(--doom);border-color:var(--doom);color:#fff}
+.btn.d{border-color:#6d2226;color:#ff9da1}
+.btn.d.on{background:var(--red);border-color:var(--red);color:#fff}
+textarea{width:100%;min-height:90px;font-size:16px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:10px;margin-top:8px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.msg{min-height:1.4em;color:var(--doom2);font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--sf2);border:1px solid var(--ln);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:9}
+.toast[hidden]{display:none}
+.src{font-size:14px}
+.src a{color:var(--mu)}
+@media(min-width:700px){.tools{position:sticky;top:0;z-index:5}}
+@media(max-width:640px){
+  .row{grid-template-columns:48px minmax(0,1fr);padding-right:12px}
+  .side{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;padding-top:2px}
+  .row h3{font-size:19px}
+  .seg{width:100%}.seg button{flex:1;padding:6px 10px}.seg button small{white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Rattrapage Doomsday</h1>
+        <p class="sub">Tout le MCU à rattraper avant <b>Avengers : Doomsday</b>, en salle depuis le 18 décembre 2026. Coche ce que tu as vu : ta progression est sauvegardée.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Parcours" id="par"></div>
+    </div>
+    <div class="figs" id="figs"></div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <p class="cap"><span id="capL"></span><span class="legend"><span><i style="background:var(--red)"></i>Indispensable</span><span><i style="background:var(--doom2)"></i>Recommandé</span><span><i style="background:var(--steel)"></i>Utile</span><span><i style="background:var(--dim)"></i>Facultatif</span></span></p>
+    <div class="next" id="next"></div>
+  </div>
+</header>
+
+<div class="tools band">
+  <div class="wrap">
+    <input type="search" id="q" placeholder="Chercher un titre…" aria-label="Chercher un titre">
+    <select id="sort" aria-label="Trier">
+      <option value="sortie">Ordre de sortie</option>
+      <option value="imp">Importance</option>
+      <option value="note">Note IMDb</option>
+    </select>
+    <select id="type" aria-label="Type">
+      <option value="tout">Films et séries</option>
+      <option value="f">Films seulement</option>
+      <option value="s">Séries seulement</option>
+    </select>
+    <label class="tg"><input type="checkbox" id="hide"> Masquer les vus</label>
+  </div>
+</div>
+
+<main class="band">
+  <div class="wrap">
+    <ul class="list" id="list"></ul>
+    <div class="goal">
+      <label class="chk"><input type="checkbox" id="c-doomsday" aria-label="J'ai vu Avengers : Doomsday"><span></span></label>
+      <div><h3>Avengers : Doomsday</h3><p>La ligne d'arrivée. En salle depuis le 18 décembre 2026, réalisé par les frères Russo. Prochaine étape : Avengers : Secret Wars (décembre 2027).</p></div>
+    </div>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <section>
+      <h2>Sauvegarde</h2>
+      <p id="saveSt">Sauvegarde : sur cet appareil.</p>
+      <div class="btns">
+        <button class="btn p" id="copy">Copier ma sauvegarde</button>
+        <button class="btn d" id="reset">Tout décocher</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+      <details>
+        <summary>Importer une sauvegarde</summary>
+        <textarea id="imp" placeholder="Colle ici le texte copié avec « Copier ma sauvegarde »"></textarea>
+        <div class="btns"><button class="btn" id="doImp">Importer</button></div>
+      </details>
+    </section>
+    <section>
+      <h2>À propos des notes</h2>
+      <p>Les notes IMDb sont arrondies et évoluent chaque jour : vois-les comme un ordre de grandeur. Pour une série, c'est la note de la série entière. « — » veut dire pas de note fiable.</p>
+      <p>L'importance mesure le lien avec Doomsday (casting annoncé, multivers, nouveaux Avengers), pas la qualité du film. Le badge « Liste Disney+ » marque les titres de la sélection officielle Countdown to Doomsday.</p>
+      <p class="src">Sources : <a href="https://www.imdb.com/">IMDb</a>, <a href="https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday">Disney+ – Countdown to Doomsday</a>.</p>
+    </section>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden><span id="toastT"></span><button class="btn" id="undo">Annuler</button></div>
+
+<script>
+{
+// k : f = film, s = série, p = épisode spécial · m : durée totale en minutes · r : note IMDb (≈) · i : importance 1 à 4 · d : liste officielle Disney+
+const D=[
+ {id:'xmen',g:'x',t:'X-Men',y:2000,k:'f',m:104,r:7.3,i:4,d:1,w:"Xavier (Patrick Stewart), Magnéto (Ian McKellen), Cyclope et Mystique : ces acteurs reprennent leurs rôles dans Doomsday."},
+ {id:'x2',g:'x',t:'X-Men 2',y:2003,k:'f',m:134,r:7.4,i:4,d:1,w:"La suite directe, qui introduit Diablo (Alan Cumming), lui aussi au casting de Doomsday."},
+ {id:'x3',g:'x',t:"X-Men : L'Affrontement final",y:2006,k:'f',m:104,r:6.6,i:2,w:"Conclut la trilogie, avec le Fauve de Kelsey Grammer, de retour dans Doomsday."},
+ {id:'xfc',g:'x',t:'X-Men : Le Commencement',y:2011,k:'f',m:132,r:7.7,i:1,w:"Préquelle avec les jeunes Xavier et Magnéto. Pas nécessaire."},
+ {id:'dofp',g:'x',t:'X-Men : Days of Future Past',y:2014,k:'f',m:132,r:7.9,i:2,w:"Réunit les deux générations d'X-Men et joue déjà avec les lignes temporelles."},
+ {id:'logan',g:'x',t:'Logan',y:2017,k:'f',m:137,r:8.1,i:1,w:"Superbe adieu à Wolverine, mais hors sujet pour Doomsday."},
+
+ {id:'im1',g:1,t:'Iron Man',y:2008,k:'f',m:126,r:7.9,i:3,w:"Le début de tout. Robert Downey Jr. revient en Docteur Fatalis : connaître son Tony Stark donne tout son poids au choix."},
+ {id:'hulk',g:1,t:"L'Incroyable Hulk",y:2008,k:'f',m:112,r:6.6,i:1,w:"Introduit Thaddeus Ross, futur président dans Brave New World. Sinon dispensable."},
+ {id:'im2',g:1,t:'Iron Man 2',y:2010,k:'f',m:124,r:6.9,i:1,w:"Débuts de Black Widow et de War Machine. Dispensable."},
+ {id:'thor',g:1,t:'Thor',y:2011,k:'f',m:115,r:7.0,i:2,w:"Les origines de Thor et de Loki, tous deux au casting de Doomsday."},
+ {id:'cafa',g:1,t:'Captain America : First Avenger',y:2011,k:'f',m:124,r:6.9,i:4,d:1,w:"Steve Rogers revient dans Doomsday : son histoire commence ici, avec Bucky."},
+ {id:'av1',g:1,t:'Avengers',y:2012,k:'f',m:143,r:8.0,i:4,d:1,w:"La naissance de l'équipe et le premier grand rôle de méchant de Loki."},
+
+ {id:'im3',g:2,t:'Iron Man 3',y:2013,k:'f',m:130,r:7.1,i:1,w:"Arc personnel de Tony. Dispensable."},
+ {id:'thor2',g:2,t:'Thor : Le Monde des ténèbres',y:2013,k:'f',m:112,r:6.6,i:1,w:"Le plus faible des Thor. Dispensable."},
+ {id:'caws',g:2,t:"Captain America : Le Soldat de l'hiver",y:2014,k:'f',m:136,r:7.7,i:3,w:"Le retour de Bucky, futur pilier des Thunderbolts. Et l'un des meilleurs films du MCU."},
+ {id:'gotg',g:2,t:'Les Gardiens de la Galaxie',y:2014,k:'f',m:121,r:8.0,i:1,w:"Excellent, mais les Gardiens ne sont pas annoncés dans Doomsday."},
+ {id:'aou',g:2,t:"Avengers : L'Ère d'Ultron",y:2015,k:'f',m:141,r:7.3,i:2,w:"Naissance de la Vision et arrivée de Wanda. Utile pour VisionQuest."},
+ {id:'antman',g:2,t:'Ant-Man',y:2015,k:'f',m:117,r:7.3,i:2,w:"Scott Lang (Paul Rudd), au casting de Doomsday, et la découverte du Royaume quantique."},
+
+ {id:'cw',g:3,t:'Captain America : Civil War',y:2016,k:'f',m:147,r:7.8,i:3,w:"Les Avengers se déchirent ; débuts de Black Panther et de Spider-Man."},
+ {id:'ds',g:3,t:'Doctor Strange',y:2016,k:'f',m:115,r:7.5,i:2,w:"La magie et le multivers selon Stephen Strange."},
+ {id:'gotg2',g:3,t:'Les Gardiens de la Galaxie Vol. 2',y:2017,k:'f',m:136,r:7.6,i:1,w:"Pour le plaisir."},
+ {id:'sphc',g:3,t:'Spider-Man : Homecoming',y:2017,k:'f',m:133,r:7.4,i:1,w:"Peter Parker au lycée. Pour le plaisir."},
+ {id:'rag',g:3,t:'Thor : Ragnarok',y:2017,k:'f',m:130,r:7.9,i:3,w:"Thor et Loki à leur meilleur, juste avant Infinity War."},
+ {id:'bp',g:3,t:'Black Panther',y:2018,k:'f',m:134,r:7.3,i:3,w:"Le Wakanda, Shuri et M'Baku, tous de retour dans Doomsday."},
+ {id:'iw',g:3,t:'Avengers : Infinity War',y:2018,k:'f',m:149,r:8.4,i:4,d:1,w:"Thanos et le claquement de doigts. Incontournable."},
+ {id:'amw',g:3,t:'Ant-Man et la Guêpe',y:2018,k:'f',m:118,r:7.0,i:2,w:"Introduit Ghost (Hannah John-Kamen), qu'on retrouve dans Thunderbolts* et Doomsday."},
+ {id:'cm',g:3,t:'Captain Marvel',y:2019,k:'f',m:123,r:6.8,i:1,w:"Les origines de Carol Danvers. Dispensable pour Doomsday."},
+ {id:'eg',g:3,t:'Avengers : Endgame',y:2019,k:'f',m:181,r:8.4,i:4,d:1,w:"La fin du parcours de Steve Rogers et de Tony Stark : tout Doomsday part de là."},
+ {id:'ffh',g:3,t:'Spider-Man : Far From Home',y:2019,k:'f',m:129,r:7.4,i:1,w:"L'épilogue d'Endgame. Pour le plaisir."},
+
+ {id:'wv',g:4,t:'WandaVision',y:2021,k:'s',e:9,m:350,r:7.9,i:2,w:"Wanda et la Vision blanche : mène à Multiverse of Madness et à VisionQuest."},
+ {id:'fws',g:4,t:"Falcon et le Soldat de l'Hiver",y:2021,k:'s',e:6,m:300,r:7.2,i:3,w:"Sam Wilson devient Captain America ; Bucky et U.S. Agent préparent Thunderbolts*."},
+ {id:'loki1',g:4,t:'Loki – saison 1',y:2021,k:'s',e:6,m:300,r:8.2,i:4,d:1,w:"La TVA, les variants et le multivers. Le meilleur choix si tu manques de temps."},
+ {id:'bw',g:4,t:'Black Widow',y:2021,k:'f',m:134,r:6.7,i:2,w:"Présente Yelena et Red Guardian, le cœur des Thunderbolts."},
+ {id:'whatif',g:4,t:'What If…? (3 saisons)',y:2021,k:'s',e:26,m:780,r:7.3,i:1,w:"Anthologie animée sur le multivers. Facultatif."},
+ {id:'sc',g:4,t:'Shang-Chi et la Légende des Dix Anneaux',y:2021,k:'f',m:132,r:7.4,i:3,w:"Shang-Chi (Simu Liu) fait partie du casting de Doomsday."},
+ {id:'eter',g:4,t:'Les Éternels',y:2021,k:'f',m:156,r:6.3,i:1,w:"Sans lien direct avec Doomsday."},
+ {id:'hawk',g:4,t:'Hawkeye',y:2021,k:'s',e:6,m:300,r:7.5,i:1,w:"Kate Bishop et Yelena. Facultatif."},
+ {id:'nwh',g:4,t:'Spider-Man : No Way Home',y:2021,k:'f',m:148,r:8.1,i:3,w:"Le multivers s'ouvre en grand, avec les Spider-Man des autres univers."},
+ {id:'mk',g:4,t:'Moon Knight',y:2022,k:'s',e:6,m:280,r:7.3,i:1,w:"Histoire indépendante. Facultatif."},
+ {id:'mom',g:4,t:'Doctor Strange in the Multiverse of Madness',y:2022,k:'f',m:126,r:6.9,i:4,d:1,w:"Explique les incursions entre univers et montre les Illuminati, avec Patrick Stewart en Professeur X : la base de Doomsday."},
+ {id:'msm',g:4,t:'Miss Marvel',y:2022,k:'s',e:6,m:270,r:6.2,i:1,w:"Kamala Khan, révélée mutante au dernier épisode. Facultatif."},
+ {id:'lt',g:4,t:'Thor : Love and Thunder',y:2022,k:'f',m:119,r:6.2,i:2,w:"Thor y adopte Love, sa fille. Utile pour comprendre où il en est."},
+ {id:'shehulk',g:4,t:'She-Hulk : Avocate',y:2022,k:'s',e:9,m:300,r:5.3,i:1,w:"Comédie judiciaire. Dispensable."},
+ {id:'wbn',g:4,t:'Werewolf by Night',y:2022,k:'p',m:53,r:7.1,i:1,w:"Épisode spécial horrifique. Facultatif."},
+ {id:'wf',g:4,t:'Black Panther : Wakanda Forever',y:2022,k:'f',m:161,r:6.7,i:4,d:1,w:"Shuri devient Black Panther et Namor apparaît : tous deux sont dans Doomsday."},
+ {id:'gotghs',g:4,t:'Les Gardiens de la Galaxie : Joyeuses Fêtes',y:2022,k:'p',m:44,r:6.8,i:1,w:"Épisode spécial de Noël. Pour le plaisir."},
+
+ {id:'quant',g:5,t:'Ant-Man et la Guêpe : Quantumania',y:2023,k:'f',m:125,r:6.0,i:2,w:"Kang et le Royaume quantique. Kang a été abandonné depuis, mais Scott reste au casting."},
+ {id:'gotg3',g:5,t:'Les Gardiens de la Galaxie Vol. 3',y:2023,k:'f',m:150,r:7.9,i:1,w:"Très belle conclusion des Gardiens. Facultatif pour Doomsday."},
+ {id:'si',g:5,t:'Secret Invasion',y:2023,k:'s',e:6,m:270,r:5.8,i:1,w:"Nick Fury et les Skrulls. Dispensable."},
+ {id:'loki2',g:5,t:'Loki – saison 2',y:2023,k:'s',e:6,m:300,r:8.2,i:4,d:1,w:"Loki devient le gardien du multivers. Indispensable."},
+ {id:'marvels',g:5,t:'The Marvels',y:2023,k:'f',m:105,r:5.5,i:2,w:"Sa scène post-générique fait entrer le Fauve des X-Men dans le MCU."},
+ {id:'echo',g:5,t:'Echo',y:2024,k:'s',e:5,m:225,r:5.9,i:1,w:"Dérivé de Hawkeye. Dispensable."},
+ {id:'dw',g:5,t:'Deadpool & Wolverine',y:2024,k:'f',m:128,r:7.5,i:4,d:1,w:"La TVA, l'univers Fox et Gambit (Channing Tatum), de retour dans Doomsday."},
+ {id:'agatha',g:5,t:'Agatha All Along',y:2024,k:'s',e:9,m:335,r:7.2,i:1,w:"Suite de WandaVision. Facultatif."},
+ {id:'yfns',g:5,t:'Your Friendly Neighborhood Spider-Man',y:2025,k:'s',e:10,m:250,r:6.4,i:1,w:"Série animée hors de la continuité principale. Facultatif."},
+ {id:'ddba1',g:5,t:'Daredevil : Born Again – saison 1',y:2025,k:'s',e:9,m:450,r:8.1,i:1,w:"Excellent polar urbain, sans lien direct avec Doomsday."},
+ {id:'bnw',g:5,t:'Captain America : Brave New World',y:2025,k:'f',m:118,r:5.7,i:4,d:1,w:"Sam Wilson en Captain America et l'adamantium dans la course mondiale : prépare les nouveaux Avengers."},
+ {id:'tb',g:5,t:'Thunderbolts*',y:2025,k:'f',m:127,r:7.2,i:4,d:1,w:"Yelena, Bucky, Bob/Sentry… deviennent les « nouveaux Avengers ». Scène post-générique cruciale."},
+ {id:'ironheart',g:5,t:'Ironheart',y:2025,k:'s',e:6,m:270,r:4.5,i:1,w:"Riri Williams face à The Hood. Dispensable."},
+ {id:'eow',g:5,t:'Eyes of Wakanda',y:2025,k:'s',e:4,m:120,r:6.3,i:1,w:"Anthologie animée sur l'histoire du Wakanda. Facultatif."},
+ {id:'mz',g:5,t:'Marvel Zombies',y:2025,k:'s',e:4,m:140,r:6.4,i:1,w:"Animation horrifique dans un univers alternatif. Facultatif."},
+
+ {id:'ff',g:6,t:'Les 4 Fantastiques : Premiers pas',y:2025,k:'f',m:115,r:7.1,i:4,d:1,w:"Les 4 Fantastiques d'une autre Terre, au casting de Doomsday. Ne rate pas la scène post-générique."},
+ {id:'wm',g:6,t:'Wonder Man',y:2026,k:'s',e:8,m:240,r:7.5,i:1,w:"Comédie méta sur Hollywood, très bien reçue. Facultatif."},
+ {id:'ddba2',g:6,t:'Daredevil : Born Again – saison 2',y:2026,k:'s',e:8,m:400,r:8.1,i:1,w:"Saison saluée par la critique, mais à part de Doomsday."},
+ {id:'spbnd',g:6,t:'Spider-Man : Brand New Day',y:2026,k:'f',m:130,r:8.1,i:2,w:"Le dernier film du MCU avant Doomsday : Peter Parker repart de zéro."},
+ {id:'vq',g:6,t:'VisionQuest',y:2026,k:'s',e:8,m:360,r:null,i:2,w:"La Vision blanche cherche qui elle est ; la série est présentée comme un pont vers Doomsday."}
+];
+const GR={x:'Les X-Men de la Fox',1:'Phase 1',2:'Phase 2',3:'Phase 3',4:'Phase 4',5:'Phase 5',6:'Phase 6'};
+const GO=['x',1,2,3,4,5,6];
+const LV={4:'Indispensable',3:'Recommandé',2:'Utile',1:'Facultatif'};
+const PAR=[{k:'express',min:4,l:'Express'},{k:'conseille',min:3,l:'Conseillé'},{k:'complet',min:1,l:'Complet'}];
+const KEY='rattrapage-doomsday-v1';
+D.forEach((x,n)=>x.o=n);
+const byId=Object.fromEntries(D.map(x=>[x.id,x]));
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const dur=m=>m<60?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');
+const hrs=m=>m<60?m+' min':Math.round(m/60)+' h';
+const note=r=>r==null?'—':r.toFixed(1).replace('.',',');
+const KT={f:'Film',s:'Série',p:'Épisode spécial'};
+
+let st={seen:{},ui:{par:'conseille',sort:'sortie',type:'tout',hide:false,q:''}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s.seen==='object')st={seen:s.seen||{},ui:{...st.ui,...(s.ui||{})}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const minI=()=>(PAR.find(p=>p.k===st.ui.par)||PAR[1]).min;
+const inPar=x=>x.i>=minI();
+const seen=id=>!!st.seen[id];
+
+/* Synchronisation avec le compte (quand la page est ouverte sur claude.ai) */
+let dbc=null,uid=null,synced=false,pend={};
+const chain={};
+const put=(id,on)=>{
+  if(!dbc){pend[id]=on;return}
+  const ref=dbc.doc('data/users/'+uid+'/'+id);
+  chain[id]=(chain[id]||Promise.resolve()).then(()=>on?ref.set({id,seen:true,at:Date.now()}):ref.delete()).catch(()=>{});
+};
+(async()=>{try{
+  const c=window.claude;if(!c||!c.use)return;
+  const [db,u]=await Promise.all([c.use('db'),c.use('user')]);
+  if(!db||!u)return;
+  const id=await u.id();if(!id)return;
+  db.collection('data/users/'+id).onSnapshot(snap=>{
+    const cache=!!(snap.metadata&&snap.metadata.fromCache);
+    if(cache&&!snap.docs.length)return;
+    const ids={};let meta=false;
+    snap.docs.forEach(d=>{const x=d.data()||{};const k=x.id||d.id;if(k==='_meta'){meta=true;return}if(x.seen)ids[k]=x.at||1});
+    if(!dbc){
+      if(cache)return;
+      dbc=db;uid=id;
+      if(!meta){
+        Object.keys(st.seen).forEach(k=>{if(!ids[k]){ids[k]=st.seen[k];put(k,true)}});
+        put('_meta',true);
+      }
+      Object.entries(pend).forEach(([k,on])=>{if(on)ids[k]=Date.now();else delete ids[k];put(k,on)});
+      pend={};
+    }
+    st.seen=ids;save();synced=true;
+    $('saveSt').textContent='Sauvegarde : synchronisée avec ton compte Claude et sur cet appareil.';
+    if(st.ui.hide)list();paint();
+  },()=>{});
+}catch(e){}})();
+
+/* Rendu */
+function par(){
+  $('par').innerHTML=PAR.map(p=>{const n=D.filter(x=>x.i>=p.min);const m=n.reduce((a,x)=>a+x.m,0);
+    return `<button type="button" id="p-${p.k}" data-p="${p.k}" aria-pressed="${st.ui.par===p.k}">${p.l}<small>${n.length} titres · ${hrs(m)}</small></button>`}).join('');
+}
+function rows(){
+  const q=norm(st.ui.q.trim());
+  let a=D.filter(x=>inPar(x)&&(st.ui.type==='tout'||(st.ui.type==='s'?x.k==='s':x.k!=='s'))&&(!q||norm(x.t).includes(q))&&!(st.ui.hide&&seen(x.id)));
+  if(st.ui.sort==='imp')a.sort((p,q)=>q.i-p.i||p.o-q.o);
+  else if(st.ui.sort==='note')a.sort((p,q)=>(q.r??0)-(p.r??0)||p.o-q.o);
+  else a.sort((p,q)=>GO.indexOf(p.g)-GO.indexOf(q.g)||p.o-q.o);
+  return a;
+}
+function row(x){
+  const meta=[x.y,KT[x.k]+(x.e?' · '+x.e+' ép.':''),(x.k==='s'?'≈ ':'')+dur(x.m)].map(esc).join(' · ');
+  return `<li class="row i${x.i}${seen(x.id)?' v':''}" id="r-${x.id}" data-id="${x.id}">
+<label class="chk"><input type="checkbox" id="c-${x.id}" data-id="${x.id}"${seen(x.id)?' checked':''} aria-label="Vu : ${esc(x.t)}"><span></span></label>
+<div><h3>${esc(x.t)}</h3><p class="meta"><span>${meta}</span>${x.d?'<span class="dp">Liste Disney+</span>':''}</p><p class="why">${esc(x.w)}</p></div>
+<div class="side"><span class="lvl" title="Importance pour Doomsday"><i></i><i></i><i></i><i></i>${LV[x.i]}</span><span class="imdb${x.r==null?' na':''}" title="Note IMDb approximative"><b>${note(x.r)}</b>IMDb</span></div></li>`;
+}
+function list(){
+  const a=rows();let h='',g=null;
+  a.forEach(x=>{
+    if(st.ui.sort==='sortie'&&x.g!==g){g=x.g;const ys=D.filter(z=>z.g===g).map(z=>z.y);
+      h+=`<li class="grp"><h2>${GR[g]}</h2><span>${Math.min(...ys)} – ${Math.max(...ys)}</span></li>`}
+    h+=row(x);
+  });
+  $('list').innerHTML=h||`<li class="empty">Rien à afficher avec ces filtres.${st.ui.hide?' Tout est vu ici : bravo !':''}</li>`;
+}
+function paint(){
+  const a=D.filter(inPar),v=a.filter(x=>seen(x.id));
+  const tot=a.reduce((s,x)=>s+x.m,0),left=a.filter(x=>!seen(x.id)).reduce((s,x)=>s+x.m,0);
+  const ess=D.filter(x=>x.i===4),essV=ess.filter(x=>seen(x.id)).length;
+  const pct=tot?Math.round((tot-left)/tot*100):0;
+  $('figs').innerHTML=`
+<div class="fig"><span>Vus dans ce parcours</span><b>${v.length}<em> / ${a.length}</em></b></div>
+<div class="fig"><span>Temps restant</span><b>${left?'≈ '+hrs(left):'0 h'}</b></div>
+<div class="fig"><span>Progression</span><b>${pct}<em> %</em></b></div>
+<div class="fig"><span>Indispensables vus</span><b>${essV}<em> / ${ess.length}</em></b></div>`;
+  $('strip').innerHTML=a.map(x=>`<i class="i${x.i}${seen(x.id)?' v':''}" data-id="${x.id}" style="flex-grow:${x.m}" title="${esc(x.t)}"></i>`).join('');
+  $('capL').textContent=`Ton marathon : ${hrs(tot)} au total, de gauche à droite dans l'ordre de sortie.`;
+  const n=a.find(x=>!seen(x.id));
+  $('next').innerHTML=n?`<div class="t"><span>Prochain à regarder</span><a href="#r-${n.id}" data-go="${n.id}">${esc(n.t)} (${n.y})</a></div><button class="btn p" type="button" data-mark="${n.id}">Marquer comme vu</button>`
+    :`<div class="t"><span>Parcours terminé</span><a href="#c-doomsday">Tu es à jour : direction le cinéma pour Doomsday.</a></div>`;
+  document.querySelectorAll('#list .row').forEach(r=>{const on=seen(r.dataset.id);r.classList.toggle('v',on);const c=r.querySelector('input');if(c.checked!==on)c.checked=on});
+  $('c-doomsday').checked=seen('doomsday');
+}
+function all(){par();list();paint();
+  $('q').value=st.ui.q;$('sort').value=st.ui.sort;$('type').value=st.ui.type;$('hide').checked=st.ui.hide;}
+
+/* Actions */
+function setSeen(id,on){
+  if(on)st.seen[id]=Date.now();else delete st.seen[id];
+  save();put(id,on);
+  if(st.ui.hide&&byId[id]){const r=$('r-'+id);if(r&&on){const nx=r.nextElementSibling?.querySelector?.('input');list();paint();if(nx)$(nx.id)?.focus();return}}
+  paint();
+}
+function go(id){const r=$('r-'+id);if(!r)return;r.scrollIntoView({block:'center'});r.classList.add('hl');setTimeout(()=>r.classList.remove('hl'),1600);r.querySelector('input')?.focus({preventScroll:true})}
+let msgT;
+const msg=t=>{$('msg').textContent=t;clearTimeout(msgT);msgT=setTimeout(()=>$('msg').textContent='',5000)};
+let undoSeen=null,toastT;
+const toast=t=>{$('toastT').textContent=t;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;undoSeen=null},7000)};
+
+document.addEventListener('change',e=>{
+  const c=e.target;
+  if(c.matches('#list input[type=checkbox]'))setSeen(c.dataset.id,c.checked);
+  else if(c.id==='c-doomsday')setSeen('doomsday',c.checked);
+});
+$('par').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.ui.par=b.dataset.p;save();all()});
+$('q').addEventListener('input',e=>{st.ui.q=e.target.value;save();list();paint()});
+$('sort').addEventListener('change',e=>{st.ui.sort=e.target.value;save();list();paint()});
+$('type').addEventListener('change',e=>{st.ui.type=e.target.value;save();list();paint()});
+$('hide').addEventListener('change',e=>{st.ui.hide=e.target.checked;save();list();paint()});
+$('strip').addEventListener('click',e=>{const i=e.target.closest('i');if(!i)return;
+  if(!$('r-'+i.dataset.id)){st.ui.q='';st.ui.type='tout';st.ui.hide=false;save();all()}go(i.dataset.id)});
+$('next').addEventListener('click',e=>{
+  const m=e.target.closest('[data-mark]');if(m){setSeen(m.dataset.mark,true);return}
+  const a=e.target.closest('[data-go]');if(a){e.preventDefault();if(!$('r-'+a.dataset.go)){st.ui.q='';st.ui.type='tout';st.ui.hide=false;save();all()}go(a.dataset.go)}
+});
+$('copy').addEventListener('click',async()=>{
+  const t=JSON.stringify({rattrapageDoomsday:1,vus:Object.keys(st.seen)});
+  try{await navigator.clipboard.writeText(t);msg('Sauvegarde copiée : colle-la où tu veux pour la garder.')}
+  catch(e){$('imp').value=t;$('imp').closest('details').open=true;$('imp').select();msg('Copie automatique refusée : le texte est sélectionné ci-dessous, copie-le à la main.')}
+});
+$('doImp').addEventListener('click',()=>{
+  try{const o=JSON.parse($('imp').value);const ids=(o.vus||[]).filter(k=>byId[k]||k==='doomsday');
+    if(!ids.length)throw 0;
+    ids.forEach(k=>{if(!st.seen[k]){st.seen[k]=Date.now();put(k,true)}});save();list();paint();$('imp').value='';msg(ids.length+' titres importés.')}
+  catch(e){msg('Ce texte ne ressemble pas à une sauvegarde. Recopie-le en entier.')}
+});
+let armed=false,armT;
+$('reset').addEventListener('click',()=>{
+  const b=$('reset');
+  if(!armed){armed=true;b.classList.add('on');b.textContent='Confirmer : tout décocher';armT=setTimeout(()=>{armed=false;b.classList.remove('on');b.textContent='Tout décocher'},4000);return}
+  clearTimeout(armT);armed=false;b.classList.remove('on');b.textContent='Tout décocher';
+  undoSeen={...st.seen};Object.keys(st.seen).forEach(k=>put(k,false));st.seen={};save();list();paint();
+  toast('Tout est décoché.');
+});
+$('undo').addEventListener('click',()=>{if(!undoSeen)return;st.seen=undoSeen;Object.keys(undoSeen).forEach(k=>put(k,true));undoSeen=null;save();list();paint();$('toast').hidden=true});
+
+addEventListener('claude:export',e=>e.detail.setRows('#list',D.map(x=>({Titre:x.t,'Année':String(x.y),Type:KT[x.k],'Durée':dur(x.m),Importance:LV[x.i],'Note IMDb':note(x.r),'Liste Disney+':x.d?'oui':'non',Vu:seen(x.id)?'oui':'non','Pourquoi':x.w}))));
+
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({ui:st.ui}));
+const boot=d=>{if(d&&d.ui)st.ui={...st.ui,...d.ui};all()};
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data||{});
+}
+</script>
+</body>
+</html>
