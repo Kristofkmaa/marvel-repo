@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rattrapage Doomsday</title>
-<meta name="claude:search" content="Checklist pour rattraper les films et séries Marvel avant Avengers: Doomsday, avec note IMDb, importance de chaque titre et progression sauvegardée. On coche ce qu'on a vu, on choisit un parcours express, conseillé ou complet, on voit le temps restant, et chaque titre a un résumé avec spoilers à ouvrir pour le rattraper sans le regarder. Thème sombre vert et rouge, liste par phase du MCU, comme une watchlist ou un guide de visionnage.">
+<meta name="claude:search" content="Checklist pour rattraper les films et séries Marvel avant Avengers: Doomsday, avec note IMDb, importance de chaque titre et progression sauvegardée. On coche ce qu'on a vu, on choisit un parcours express, conseillé ou complet, on voit le temps restant, et chaque titre a un résumé avec spoilers, qui dit aussi pourquoi il compte pour la suite. Thème sombre vert et rouge, liste par phase du MCU, comme une watchlist ou un guide de visionnage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@500;700&display=swap">
@@ -114,6 +114,10 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .spo p{margin:0 0 10px;max-width:72ch}
 .spo b{color:var(--ink)}
 .spo .warn{color:#ff9da1;font-size:14px}
+.nx{background:#0f2016;border:1px solid #245a36;border-radius:10px;padding:10px 14px 4px;margin:4px 0 12px}
+.nx h4{margin:0 0 6px;font:600 17px/1.2 Oswald,Impact,sans-serif;color:var(--doom2)}
+.nx ul{margin:0;padding-left:20px}
+.nx li{margin:0 0 8px;max-width:70ch}
 .btn.rb[aria-pressed=true]{background:var(--doom);border-color:var(--doom);color:#fff}
 .rl{display:none;border:1px solid var(--doom2);color:var(--doom2);border-radius:999px;padding:0 8px;font-size:13px;white-space:nowrap}
 .row.r .rl{display:inline}
@@ -356,6 +360,81 @@ const S={
  spbnd:"Quatre ans après No Way Home, Peter Parker, oublié de tous, protège New York incognito. Une jeune télépathe, Jean Grey, prend le contrôle de passants et de criminels, comme le Scorpion, puis de Bruce Banner dont elle désactive l'inhibiteur, pour attaquer les sites du Département du contrôle des dommages. Spider-Man doit s'allier au Punisher.\nFin : le vrai méchant est Bill Metzger, patron du DODC, qui a menti à Peter et dont les expériences ont tué Sara, la sœur de Jean. Peter, grièvement blessé, sort Jean de sa rage ; elle le maintient en vie le temps que Frank Castle l'emmène à l'hôpital. Le sort de Strange semble se fissurer : Ned paraît se souvenir de Peter.\nPost-générique : le traqueur de Spider-Man créé par Ned repère un signal dans l'espace. « Spider-Man reviendra. »",
  vq:"La Vision blanche, amnésique, retrouve peu à peu qui elle est. Elle protège Tommy Maximoff, le fils de Wanda réincarné dans le corps de Thomas Shepherd, poursuivi par Paladin. Pour le sauver, Vision libère Ultron, enfermé dans son esprit, qui s'allie à une autre IA, Jocasta. Vision affronte enfin son deuil de Wanda, retrouve son apparence d'origine et accepte Tommy comme son fils.\nFin : le vrai méchant est Virgil Horton. Jocasta et Virgil meurent ; Vision aussi, avant que Billy et Tommy le ramènent à la vie avec leurs pouvoirs. Vision raisonne Ultron, qui survit.\nPost-générique : un retour sur Wanda sous le mont Wundagore, puis Ultron tenant un appareil qui contient la conscience de Jocasta."
 };
+// Pourquoi chaque titre compte pour la suite (affiché dans le résumé)
+const N={
+ xmen:"Pose Xavier, Magnéto, Cyclope et Mystique, que Doomsday ramène avec les mêmes acteurs.\nInstalle l'amitié brisée entre Xavier et Magnéto, le cœur de toutes les histoires X-Men.\nWolverine y rejoint l'équipe : son histoire continue jusqu'à Logan, puis Deadpool & Wolverine.",
+ x2:"Introduit Diablo (Alan Cumming), de retour dans Doomsday.\nLa « mort » de Jean Grey et l'ombre du Phénix mènent directement à L'Affrontement final.\nMontre que Xavier et Magnéto savent faire équipe quand la menace est assez grave.",
+ x3:"Le Fauve de Kelsey Grammer y fait ses débuts ; on le revoit dans The Marvels, puis dans Doomsday.\nXavier survit en changeant de corps, ce qui explique qu'il puisse revenir ensuite.\nLes morts de Cyclope et de Jean seront effacées par Days of Future Past.",
+ xfc:"Raconte comment Charles et Erik deviennent ennemis, et pourquoi Charles est en fauteuil.\nIntroduit la jeune génération (James McAvoy, Michael Fassbender), qu'on retrouve dans Days of Future Past.\nSans lien direct avec Doomsday, qui reprend l'ancienne génération.",
+ dofp:"Réunit les deux générations et réécrit le passé : Cyclope et Jean redeviennent vivants dans le futur des X-Men.\nPremier film X-Men qui joue avec le voyage dans le temps et les lignes temporelles, thème central de la saga du Multivers.\nLa scène finale prépare X-Men : Apocalypse.",
+ logan:"La mort de Logan est le point de départ de Deadpool & Wolverine : sans son « pilier », l'univers de Deadpool doit disparaître.\nIntroduit Laura (X-23), qu'on revoit dans Deadpool & Wolverine.\nCe Xavier-là meurt, mais d'autres versions de lui existent dans le multivers (Multiverse of Madness, Doomsday).",
+
+ im1:"Premier film du MCU : Nick Fury y annonce les Avengers.\nInstalle Tony Stark, dont le sacrifice dans Endgame pèse sur tout ce qui suit.\nRobert Downey Jr. joue Fatalis dans Doomsday : connaître son Tony donne tout son poids à ce choix.\nLes Dix Anneaux, qui enlèvent Tony, sont au centre de Shang-Chi.",
+ hulk:"Introduit Thaddeus Ross, qui devient secrétaire d'État (Civil War), puis président et Hulk rouge (Brave New World).\nSamuel Sterns reçoit le sang de Banner sur une blessure : il devient le Leader, le méchant de Brave New World.\nL'Abomination revient dans Shang-Chi et She-Hulk.",
+ im2:"Débuts de Black Widow et de War Machine.\nLa découverte du marteau de Thor mène au film suivant.\nPeu d'effet sur Doomsday.",
+ thor:"Présente Thor, Loki et Asgard. Loki découvre qu'il est adopté : c'est la base de tout son parcours, jusqu'à la série Loki.\nLe Tesseract apparaît : c'est l'objet que Loki emporte en s'enfuyant dans Endgame.\nThor et Loki sont tous deux au casting de Doomsday.",
+ cafa:"Origine de Steve Rogers, de Bucky (futur Soldat de l'hiver) et de Peggy Carter, avec qui Steve finit sa vie dans Endgame.\nLe sérum du super-soldat et l'HYDRA reviennent dans Le Soldat de l'hiver, Falcon et le Soldat de l'Hiver et Brave New World.\nCrâne Rouge réapparaît en gardien de la Pierre de l'Âme dans Infinity War.\nSteve est de retour dans Doomsday : tout commence ici pour lui.",
+ av1:"Première équipe des Avengers, et Thanos révélé comme le cerveau de l'invasion.\nLe Loki de 2012 qui s'échappe dans Endgame est celui de ce film : c'est lui le héros de la série Loki.\nLa bataille de New York laisse des traces : la technologie Chitauri (Homecoming) et la création du Département du contrôle des dommages (Miss Marvel, Wonder Man, Brand New Day).",
+
+ im3:"Trevor Slattery, le faux Mandarin, revient dans Shang-Chi, où l'on voit le vrai chef des Dix Anneaux, puis dans Wonder Man.\nMontre le traumatisme de Tony après New York, qui le pousse à créer Ultron.\nPas indispensable pour Doomsday.",
+ thor2:"Introduit l'Éther, la Pierre de Réalité, que Thanos récupère dans Infinity War.\nMort de Frigga : Thor la revoit lors du voyage dans le temps d'Endgame.\nLoki prend la place d'Odin, point de départ de Ragnarok.",
+ caws:"Bucky devient le Soldat de l'hiver ; sa rédemption va de Civil War à Thunderbolts*, et il est au casting de Doomsday.\nArrivée de Sam Wilson, futur Captain America.\nLa chute du SHIELD laisse les Avengers sans contrôle, ce qui mène aux accords de Sokovie (Civil War).",
+ gotg:"Présente les Gardiens, ainsi que Gamora et Nebula, les filles adoptives de Thanos.\nLa Pierre du Pouvoir est la première que Thanos récupère dans Infinity War.\nLes Gardiens ne sont pas annoncés dans Doomsday, mais comptent dans Infinity War et Endgame.",
+ aou:"Naissance de la Vision, porteuse de la Pierre de l'Esprit : cible de Thanos, puis héros de WandaVision et VisionQuest.\nArrivée de Wanda ; la mort de son frère Pietro nourrit son deuil.\nLa chute de la Sokovie provoque les accords de Sokovie et motive Zemo dans Civil War.\nUltron revient dans VisionQuest.",
+ antman:"Présente le Royaume quantique, qui rend possible le voyage dans le temps d'Endgame et sert de décor à Quantumania.\nPrésente Scott, Hope, Hank, et la disparition de Janet.\nScott Lang (Paul Rudd) est au casting de Doomsday.",
+
+ cw:"Les Avengers se séparent : c'est pour ça qu'ils sont affaiblis face à Thanos dans Infinity War.\nDébuts de Black Panther et de Spider-Man dans le MCU.\nZemo revient dans Falcon et le Soldat de l'Hiver ; Ross, secrétaire d'État, deviendra président.\nTony rendra son bouclier à Steve dans Endgame.",
+ ds:"Présente Strange, la Pierre du Temps et la magie du MCU.\nStrange livre la Pierre à Thanos dans Infinity War, et son sort raté ouvre le multivers dans No Way Home.\nMordo, devenu ennemi, réapparaît sous une autre version dans Multiverse of Madness.",
+ gotg2:"Peter perd ses pouvoirs de Céleste ; Mantis rejoint l'équipe.\nNebula se rapproche de Gamora : elle jouera un rôle clé dans Endgame.\nAdam Warlock est annoncé pour le Vol. 3. Pas de lien avec Doomsday.",
+ sphc:"Mac Gargan, futur Scorpion, apparaît : on le retrouve dans Brand New Day.\nPrésente le Département du contrôle des dommages, l'ennemi de Wonder Man et de Brand New Day.\nPas indispensable pour Doomsday.",
+ rag:"Asgard est détruite : ses survivants sont ceux que Thanos attaque au début d'Infinity War.\nThor perd son marteau et un œil mais maîtrise la foudre ; Loki se réconcilie avec lui juste avant de mourir.\nValkyrie deviendra reine du Nouvel Asgard dans Endgame.\nThor et Loki sont tous deux au casting de Doomsday.",
+ bp:"Présente le Wakanda, Shuri, M'Baku, Okoye et le vibranium.\nLe Wakanda devient le champ de bataille d'Infinity War et d'Endgame.\nEn s'ouvrant au monde, le Wakanda attire les convoitises de Wakanda Forever.\nShuri et M'Baku sont au casting de Doomsday.",
+ iw:"Le claquement de doigts fait disparaître la moitié de la vie pendant cinq ans (le « Blip ») : toile de fond de tout ce qui suit.\nLes morts de Loki, Gamora et Vision pèsent sur la suite : il faudra des variantes ou des résurrections pour les revoir.\nMène directement à Endgame, et la scène finale à Captain Marvel.",
+ amw:"Présente Ghost (Hannah John-Kamen), qu'on retrouve dans Thunderbolts* et au casting de Doomsday.\nLe retour de Janet et la machine quantique permettent à Scott de revenir, et aux Avengers de voyager dans le temps dans Endgame.\nScott coincé dans le Royaume quantique explique son absence dans Infinity War.",
+ cm:"Présente Carol Danvers, qui sauve Tony dans Endgame et revient dans The Marvels.\nLes Skrulls réfugiés et Talos préparent Secret Invasion ; la petite Monica Rambeau devient l'héroïne de WandaVision et The Marvels.\nPeu de lien direct avec Doomsday.",
+ eg:"Tony meurt et Steve laisse son bouclier à Sam : le MCU repart avec de nouveaux héros (Sam en Captain America, Yelena, Shuri…).\nLe Loki de 2012 s'échappe avec le Tesseract : c'est le point de départ de la série Loki, et donc du multivers.\nLe voyage dans le temps et les variantes préparent toute la saga du Multivers.\nSteve a vécu une autre vie dans le passé, ce qui rend son retour dans Doomsday d'autant plus intrigant.",
+ ffh:"Le monde découvre que Peter est Spider-Man : déclenche directement No Way Home.\nMysterio prétend venir d'une autre Terre : c'est faux, mais le multivers est évoqué pour la première fois au cinéma.\nTalos et Fury préparent Secret Invasion.",
+
+ wv:"Wanda devient la Sorcière Rouge et récupère le Darkhold : mène directement à Multiverse of Madness.\nLa Vision blanche s'envole : sa suite est VisionQuest.\nBilly et Tommy, les fils de Wanda, reviennent dans Agatha All Along et VisionQuest.\nMonica Rambeau gagne des pouvoirs, qui la mènent à The Marvels.",
+ fws:"Sam devient Captain America : il veut reformer les Avengers dans Brave New World et il est au casting de Doomsday.\nJohn Walker (U.S. Agent) et Valentina de Fontaine préparent Thunderbolts*.\nIsaiah Bradley joue un rôle clé dans Brave New World.\nBucky se reconstruit, avant de devenir élu au Congrès dans Thunderbolts*.",
+ loki1:"La TVA, les variants et Celui qui demeure : le multivers du MCU vient d'ici.\nLa mort de Celui qui demeure fait se ramifier le multivers : toutes les histoires multiverselles en découlent, jusqu'aux incursions de Doomsday.\nLe Vide, au bout du temps, sert de décor à Deadpool & Wolverine.\nMobius et la TVA reviennent dans la saison 2 et dans Deadpool & Wolverine.",
+ bw:"Yelena prend la relève de Natasha et devient le cœur des Thunderbolts ; Florence Pugh est au casting de Doomsday.\nRed Guardian (David Harbour, lui aussi au casting) revient dans Thunderbolts*.\nValentina, qui recrute Yelena, est à l'origine des Thunderbolts.",
+ whatif:"Captain Carter réapparaît dans Multiverse of Madness, parmi les Illuminati.\nL'univers zombie a sa propre suite : Marvel Zombies.\nMontre ce que le multivers peut produire, sans être nécessaire pour Doomsday.",
+ sc:"Les Dix Anneaux, d'origine inconnue, envoient un signal mystérieux : une piste encore ouverte.\nShang-Chi rencontre Wong, Bruce Banner et Carol Danvers : il est désormais lié aux Avengers.\nXialing prend la tête des Dix Anneaux.\nSimu Liu est au casting de Doomsday.",
+ eter:"Le cadavre de Tiamut devient l'Île Céleste ; l'adamantium qu'on y trouve est au cœur de Brave New World.\nEros, frère de Thanos, et Dane Whitman sont annoncés, sans suite pour l'instant.\nPeu de lien direct avec Doomsday.",
+ hawk:"Kate Bishop rejoint l'équipe de jeunes héros que Kamala recrute à la fin de The Marvels.\nRetour du Caïd (Wilson Fisk), qui revient dans Echo et Daredevil : Born Again.\nYelena fait son deuil de Natasha avant Thunderbolts*.",
+ nwh:"Le multivers devient concret : des personnages d'autres univers débarquent, comme les X-Men de la Fox dans Doomsday.\nLe monde oublie Peter Parker : c'est le point de départ de Brand New Day.\nMontre que les sorts de Strange peuvent abîmer la réalité, avant Multiverse of Madness.\nUn morceau du symbiote de Venom reste dans le MCU.",
+ mk:"Présente les dieux égyptiens du MCU et Layla en Scarlet Scarab.\nSans lien connu avec Doomsday.",
+ mom:"Explique les incursions, ces collisions qui détruisent des univers : c'est le cœur des comics Secret Wars, que Doomsday et Secret Wars adaptent.\nLe Professeur X de Patrick Stewart apparaît dans le MCU, avant son retour dans Doomsday.\nWanda semble mourir sous le mont Wundagore ; VisionQuest revient sur cette scène.\nStrange part réparer une incursion avec Clea : son histoire continue.",
+ msm:"Kamala est révélée mutante : premier signe des mutants dans le MCU principal, avant les X-Men de Doomsday.\nMène directement à The Marvels.\nLe Département du contrôle des dommages prend du poids ; on le retrouve dans Wonder Man et Brand New Day.",
+ lt:"Thor adopte Love, la fille de Gorr : il est désormais père, ce qui guide ses choix.\nZeus envoie Hercule contre Thor : une menace restée en suspens.\nThor est au casting de Doomsday.",
+ shehulk:"Bruce Banner a un fils, Skaar.\nDaredevil apparaît avant Born Again.\nPas de lien avec Doomsday.",
+ wbn:"Ouvre le côté horrifique du MCU, avec Elsa Bloodstone et Man-Thing.\nPas de lien avec Doomsday.",
+ wf:"Shuri devient Black Panther : c'est elle qui porte le Wakanda dans Doomsday.\nNamor et son royaume de Talokan entrent dans le MCU ; Namor (Tenoch Huerta Mejía) est au casting de Doomsday.\nRiri Williams est présentée avant Ironheart.\nLe fils de T'Challa, Toussaint, pourrait devenir un futur Black Panther.",
+ gotghs:"Mantis apprend qu'elle est la sœur de Peter.\nLes Gardiens ont racheté Knowhere, leur base dans le Vol. 3.\nPas de lien avec Doomsday.",
+
+ quant:"Kang devait être le grand méchant de la saga du Multivers ; Marvel l'a abandonné et Fatalis prend sa place dans Doomsday.\nLe Conseil des Kang et Victor Timely mènent à Loki saison 2.\nScott, Hope et Cassie restent liés au Royaume quantique ; Scott est au casting de Doomsday.",
+ gotg3:"Clôt l'histoire des Gardiens originaux.\nRocket dirige une nouvelle équipe, et Star-Lord reviendra.\nPas de lien direct avec Doomsday.",
+ si:"On apprend que Rhodey était un Skrull : le vrai Rhodey est libéré, ce qui change son passé récent.\nLe monde se méfie désormais des extraterrestres.\nFury quitte la Terre. Peu d'effet sur Doomsday.",
+ loki2:"Loki devient le gardien du multivers et tient lui-même toutes les lignes du temps. Tom Hiddleston est au casting de Doomsday : c'est ce Loki-là qu'on y attend.\nLa TVA surveille désormais les variants de Kang ; c'est cette TVA qu'on retrouve dans Deadpool & Wolverine.\nPlus aucune « ligne temporelle sacrée » : le multivers est libre de se développer, et de se percuter.",
+ marvels:"Le Fauve de Kelsey Grammer apparaît dans un univers des X-Men : premier lien entre le MCU et les X-Men de la Fox, avant Doomsday.\nMonica reste bloquée dans cet autre univers.\nKamala forme une équipe de jeunes héros avec Kate Bishop.",
+ echo:"Fisk décide de se présenter à la mairie, ce qui lance Daredevil : Born Again.\nPas de lien avec Doomsday.",
+ dw:"Le monde des X-Men de la Fox rejoint enfin le MCU, avec la TVA et le Vide de Loki.\nGambit (Channing Tatum) fait ses débuts ; il est au casting de Doomsday.\nDeadpool et ce Wolverine restent dans leur propre univers, désormais protégé par la TVA.",
+ agatha:"Billy Maximoff, fils de Wanda, a retrouvé ses pouvoirs et cherche son frère Tommy : suite directe dans VisionQuest.\nAgatha reste un fantôme lié à Billy.\nPas de lien direct avec Doomsday.",
+ yfns:"Se déroule dans un univers à part, sans lien avec le MCU principal.\nPeut être sauté sans risque.",
+ ddba1:"Fisk devient maire et impose la loi martiale : suite directe dans la saison 2.\nLe Punisher revient, avant Brand New Day où il fait équipe avec Spider-Man.\nPas de lien direct avec Doomsday.",
+ bnw:"Sam veut reformer les Avengers : la question de l'équipe officielle se joue entre lui et les « nouveaux Avengers » de Thunderbolts*.\nL'adamantium de l'Île Céleste attire le monde entier, et Sterns annonce l'arrivée d'autres Terres : un avertissement direct sur les incursions.\nJoaquin Torres devient Falcon ; Danny Ramirez est au casting de Doomsday.",
+ tb:"Les Thunderbolts deviennent les « nouveaux Avengers », l'une des équipes de Doomsday.\nBob (Sentry) est l'un des êtres les plus puissants du MCU ; Lewis Pullman est au casting de Doomsday.\nLa scène post-générique montre le vaisseau des 4 Fantastiques qui arrive dans notre univers : le lien direct avec Doomsday.\nSam conteste le nom « Avengers » : deux équipes se disputent le titre.",
+ ironheart:"Mephisto entre dans le MCU, et Riri a peut-être passé un pacte avec lui.\nPas de lien direct avec Doomsday.",
+ eow:"Enrichit l'histoire du Wakanda et présente un ancien Iron Fist.\nPas indispensable pour Doomsday.",
+ mz:"Suite de l'univers zombie de What If, à part du MCU principal.\nPas de lien avec Doomsday.",
+
+ ff:"Les 4 Fantastiques viennent d'une autre Terre (Terre-828) ; leur arrivée dans notre univers est montrée après le générique de Thunderbolts*, et ils sont au casting de Doomsday.\nFatalis s'intéresse à Franklin, l'enfant au pouvoir cosmique : c'est la menace annoncée pour Doomsday.\nGalactus a quitté la Terre-828, mais il n'est pas mort.",
+ wm:"Simon Williams se révèle très puissant, et le DODC devient son ennemi.\nLe DODC est aussi au cœur de Brand New Day.\nPas de lien direct avec Doomsday.",
+ ddba2:"Matt est en prison et tout le monde sait qu'il est Daredevil ; la saison 3 doit réunir les Defenders.\nPas de lien direct avec Doomsday.",
+ spbnd:"Jean Grey arrive dans le MCU principal : les X-Men s'y installent, juste avant Doomsday.\nLe sort de Strange se fissure : le monde pourrait se souvenir de Peter Parker.\nLe signal détecté dans l'espace est une piste vers Doomsday ou Secret Wars.\nLe DODC de Metzger est démasqué.",
+ vq:"Vision retrouve qui il est et accepte Tommy comme fils ; Billy et Tommy sont enfin réunis.\nUltron survit et garde la conscience de Jocasta : une menace pour la suite.\nLa scène sur Wanda sous le mont Wundagore relance l'idée de son retour.\nMarvel présentait la série comme un pont vers Doomsday."
+};
 const GR={x:'Les X-Men de la Fox',1:'Phase 1',2:'Phase 2',3:'Phase 3',4:'Phase 4',5:'Phase 5',6:'Phase 6'};
 const GO=['x',1,2,3,4,5,6];
 const LV={4:'Indispensable',3:'Recommandé',2:'Utile',1:'Facultatif'};
@@ -435,7 +514,8 @@ const rbTxt=id=>read(id)?'Rattrapé grâce au résumé ✓':'Marquer comme rattr
 function spoHTML(x){
   const t=S[x.id];
   const ps=t?t.split('\n').map(p=>'<p>'+esc(p).replace(/^(Fin de saison 1|Fin|Post-générique|Générique) :/,'<b>$1 :</b>')+'</p>').join(''):'<p>Pas encore de résumé pour ce titre.</p>';
-  return `<p class="warn">Spoilers : toute l'histoire, fin et scènes post-générique comprises.</p>${ps}<button type="button" class="btn rb" data-read="${x.id}" aria-pressed="${read(x.id)}">${rbTxt(x.id)}</button>`;
+  const nx=N[x.id]?`<div class="nx"><h4>Pourquoi c'est important pour la suite</h4><ul>${N[x.id].split('\n').map(l=>'<li>'+esc(l)+'</li>').join('')}</ul></div>`:'';
+  return `<p class="warn">Spoilers : toute l'histoire, fin et scènes post-générique comprises.</p>${ps}${nx}<button type="button" class="btn rb" data-read="${x.id}" aria-pressed="${read(x.id)}">${rbTxt(x.id)}</button>`;
 }
 function row(x){
   const meta=[x.y,KT[x.k]+(x.e?' · '+x.e+' ép.':''),(x.k==='s'?'≈ ':'')+dur(x.m)].map(esc).join(' · ');
@@ -548,7 +628,7 @@ $('reset').addEventListener('click',()=>{
 $('undo').addEventListener('click',()=>{if(!undo)return;st.seen=undo.seen;st.read=undo.read;
   new Set([...Object.keys(st.seen),...Object.keys(st.read)]).forEach(put);undo=null;save();list();paint();$('toast').hidden=true});
 
-addEventListener('claude:export',e=>e.detail.setRows('#list',D.map(x=>({Titre:x.t,'Année':String(x.y),Type:KT[x.k],'Durée':dur(x.m),Importance:LV[x.i],'Note IMDb':note(x.r),'Liste Disney+':x.d?'oui':'non',Vu:seen(x.id)?'oui':'non','Résumé lu':read(x.id)?'oui':'non','Pourquoi':x.w,'Résumé (spoilers)':(S[x.id]||'').replace(/\n/g,' ')}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',D.map(x=>({Titre:x.t,'Année':String(x.y),Type:KT[x.k],'Durée':dur(x.m),Importance:LV[x.i],'Note IMDb':note(x.r),'Liste Disney+':x.d?'oui':'non',Vu:seen(x.id)?'oui':'non','Résumé lu':read(x.id)?'oui':'non','Pourquoi':x.w,'Résumé (spoilers)':(S[x.id]||'').replace(/\n/g,' '),'Pour la suite':(N[x.id]||'').replace(/\n/g,' · ')}))));
 
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({ui:st.ui,open:[...open]}));
