@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rattrapage Doomsday</title>
-<meta name="claude:search" content="Checklist pour rattraper les films et séries Marvel avant Avengers: Doomsday, avec note IMDb, importance de chaque titre et progression sauvegardée. On coche ce qu'on a vu, on choisit un parcours express, conseillé ou complet, et on voit le temps restant. Thème sombre vert et rouge, liste par phase du MCU, comme une watchlist ou un guide de visionnage.">
+<meta name="claude:search" content="Checklist pour rattraper les films et séries Marvel avant Avengers: Doomsday, avec note IMDb, importance de chaque titre et progression sauvegardée. On coche ce qu'on a vu, on choisit un parcours express, conseillé ou complet, on voit le temps restant, et chaque titre a un résumé avec spoilers à ouvrir pour le rattraper sans le regarder. Thème sombre vert et rouge, liste par phase du MCU, comme une watchlist ou un guide de visionnage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Oswald:wght@500;700&display=swap">
@@ -107,9 +107,24 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .toast[hidden]{display:none}
 .src{font-size:14px}
 .src a{color:var(--mu)}
+.sb{margin-top:8px;min-height:44px;padding:6px 14px;border-radius:10px;border:1px dashed #7a2a2e;background:none;color:#ff9da1;font-weight:600;cursor:pointer}
+.sb:hover{background:#1f0d0f}
+.sb[aria-expanded=true]{border-style:solid;background:#2a0f11}
+.spo{grid-column:2/-1;background:#0d1210;border:1px solid #3a1a1c;border-left:4px solid var(--red);border-radius:10px;padding:12px 14px;margin-top:4px}
+.spo p{margin:0 0 10px;max-width:72ch}
+.spo b{color:var(--ink)}
+.spo .warn{color:#ff9da1;font-size:14px}
+.btn.rb[aria-pressed=true]{background:var(--doom);border-color:var(--doom);color:#fff}
+.rl{display:none;border:1px solid var(--doom2);color:var(--doom2);border-radius:999px;padding:0 8px;font-size:13px;white-space:nowrap}
+.row.r .rl{display:inline}
+.row.r:not(.v){background:#111915}
+.strip i.rd{opacity:1;background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.5) 0 3px,transparent 3px 6px)}
+.fig small{display:block;color:var(--mu);font-size:13px}
+.next .btn{flex:none}
 @media(min-width:700px){.tools{position:sticky;top:0;z-index:5}}
 @media(max-width:640px){
   .row{grid-template-columns:48px minmax(0,1fr);padding-right:12px}
+  .spo{grid-column:1/-1}
   .side{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;padding-top:2px}
   .row h3{font-size:19px}
   .seg{width:100%}.seg button{flex:1;padding:6px 10px}.seg button small{white-space:nowrap}
@@ -123,7 +138,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
     <div class="top">
       <div>
         <h1>Rattrapage Doomsday</h1>
-        <p class="sub">Tout le MCU à rattraper avant <b>Avengers : Doomsday</b>, en salle depuis le 18 décembre 2026. Coche ce que tu as vu : ta progression est sauvegardée.</p>
+        <p class="sub">Tout le MCU à rattraper avant <b>Avengers : Doomsday</b>, en salle depuis le 18 décembre 2026. Coche ce que tu as vu, ou lis le résumé avec spoilers de ceux que tu ne veux pas regarder : ta progression est sauvegardée.</p>
       </div>
       <div class="seg" role="group" aria-label="Parcours" id="par"></div>
     </div>
@@ -147,7 +162,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
       <option value="f">Films seulement</option>
       <option value="s">Séries seulement</option>
     </select>
-    <label class="tg"><input type="checkbox" id="hide"> Masquer les vus</label>
+    <label class="tg"><input type="checkbox" id="hide"> Masquer les rattrapés</label>
   </div>
 </div>
 
@@ -181,6 +196,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
       <h2>À propos des notes</h2>
       <p>Les notes IMDb sont arrondies et évoluent chaque jour : vois-les comme un ordre de grandeur. Pour une série, c'est la note de la série entière. « — » veut dire pas de note fiable.</p>
       <p>L'importance mesure le lien avec Doomsday (casting annoncé, multivers, nouveaux Avengers), pas la qualité du film. Le badge « Liste Disney+ » marque les titres de la sélection officielle Countdown to Doomsday.</p>
+      <p>Les résumés racontent toute l'intrigue, fin comprise. Ceux des titres de 2026 (Wonder Man, Daredevil saison 2, Brand New Day, VisionQuest) s'appuient sur des récapitulatifs de presse.</p>
       <p class="src">Sources : <a href="https://www.imdb.com/">IMDb</a>, <a href="https://www.disneyplus.com/explore/articles/countdown-to-avengers-doomsday">Disney+ – Countdown to Doomsday</a>.</p>
     </section>
   </div>
@@ -265,6 +281,81 @@ const D=[
  {id:'spbnd',g:6,t:'Spider-Man : Brand New Day',y:2026,k:'f',m:130,r:8.1,i:2,w:"Le dernier film du MCU avant Doomsday : Peter Parker repart de zéro."},
  {id:'vq',g:6,t:'VisionQuest',y:2026,k:'s',e:8,m:360,r:null,i:2,w:"La Vision blanche cherche qui elle est ; la série est présentée comme un pont vers Doomsday."}
 ];
+// Résumés avec spoilers, affichés seulement quand on clique sur le bouton
+const S={
+ xmen:"Les mutants font peur à l'humanité. Logan (Wolverine) et la jeune Malicia sont recueillis par le professeur Charles Xavier dans son école, où vivent les X-Men : Cyclope, Jean Grey et Tornade. Magnéto, vieil ami devenu ennemi de Xavier, veut transformer les dirigeants du monde en mutants avec une machine alimentée par le pouvoir de Malicia, aidé de Mystique et de Dents-de-Sabre.\nFin : les X-Men l'arrêtent au sommet de la statue de la Liberté et sauvent Malicia. Magnéto est enfermé dans une prison en plastique, où Xavier vient jouer aux échecs avec lui. Logan part chercher des réponses sur son passé.",
+ x2:"Diablo (Nightcrawler), manipulé, attaque le président des États-Unis et relance la haine contre les mutants. Le colonel William Stryker, l'homme qui a greffé l'adamantium sur le squelette de Wolverine, attaque l'école, capture Xavier et veut utiliser Cerebro pour tuer tous les mutants. X-Men et Magnéto doivent s'allier.\nFin : Magnéto retourne le plan pour tuer tous les humains, mais les X-Men libèrent Xavier à temps. Jean Grey se sacrifie en retenant une vague du barrage pour sauver l'équipe. Dernier plan : l'ombre d'un phénix sous le lac.",
+ x3:"Un « remède » capable de supprimer le gène mutant est découvert. Jean Grey revient, possédée par le Phénix : elle tue Cyclope, puis désintègre Xavier. Magnéto lève une armée pour détruire la source du remède, un jeune mutant retenu sur l'île d'Alcatraz. Le Fauve (Hank McCoy, joué par Kelsey Grammer), ministre des Affaires mutantes, rejoint les X-Men.\nFin : Magnéto perd ses pouvoirs à cause du remède, et Wolverine doit tuer Jean pour l'arrêter. Juste avant le générique, Magnéto fait bouger une pièce d'échecs : ses pouvoirs reviennent.\nPost-générique : Xavier a survécu en transférant son esprit dans un autre corps.",
+ xfc:"En 1962, le jeune Charles Xavier et Erik Lehnsherr se rencontrent et recrutent des mutants pour la CIA, dont Raven (Mystique) et Hank (le Fauve). Ils affrontent Sebastian Shaw, ancien nazi mutant qui veut déclencher une guerre nucléaire pendant la crise de Cuba.\nFin : Erik tue Shaw, devient Magnéto et dévie les missiles. Une balle déviée paralyse Charles. Erik part avec Mystique : les deux camps sont nés.",
+ dofp:"En 2023, des robots Sentinelles exterminent mutants et humains. Le vieux Xavier et le vieux Magnéto envoient la conscience de Wolverine en 1973 pour empêcher Mystique d'assassiner Bolivar Trask, le meurtre qui a lancé le programme des Sentinelles. Logan doit convaincre un jeune Charles brisé et faire évader le jeune Erik, prisonnier sous le Pentagone, avec l'aide de Vif-Argent.\nFin : Mystique épargne Trask et le futur est réécrit. Logan se réveille dans une école pleine de vie, où Jean Grey et Cyclope sont vivants.\nPost-générique : En Égypte antique, une foule acclame Apocalypse.",
+ logan:"En 2029, les mutants ont presque disparu. Logan, vieilli et empoisonné par son adamantium, veille sur un Xavier malade dont les crises télépathiques tuent. Il doit conduire au Canada Laura (X-23), une fillette créée à partir de son ADN, traquée par les Reavers et par X-24, un clone de Logan.\nFin : X-24 tue Xavier. Logan meurt en protégeant Laura et d'autres enfants mutants, qui passent la frontière. Laura met sa croix de tombe de travers, en forme de X.",
+
+ im1:"Le milliardaire Tony Stark, marchand d'armes, est enlevé en Afghanistan par les Dix Anneaux. Blessé au cœur, il construit avec un autre captif, Yinsen, une armure pour s'évader. De retour, il arrête de vendre des armes et perfectionne son armure : Iron Man. Son associé Obadiah Stane, qui avait commandité l'enlèvement, se fabrique sa propre armure.\nFin : Tony bat Stane et déclare devant la presse : « Je suis Iron Man. »\nPost-générique : Nick Fury vient lui parler de l'initiative Avengers.",
+ hulk:"Bruce Banner se cache au Brésil et cherche un remède pour ne plus devenir Hulk. Le général Thaddeus Ross le traque et fait injecter un sérum au soldat Emil Blonsky, qui devient l'Abomination. Banner retrouve Betty, la fille de Ross.\nFin : Hulk bat l'Abomination dans les rues de Harlem et s'enfuit. Dernière scène : Tony Stark vient voir Ross pour lui parler d'une équipe en formation. Ross reviendra des années plus tard, président des États-Unis.",
+ im2:"Le palladium du réacteur qui garde Tony en vie l'empoisonne. Il refuse de livrer son armure à l'armée. Ivan Vanko (Whiplash), dont le père a été trahi par Howard Stark, l'attaque à Monaco puis s'allie à son rival Justin Hammer. Rhodey prend une armure et devient War Machine. Natasha Romanoff (Black Widow) s'est infiltrée chez Stark pour le SHIELD.\nFin : grâce aux notes de son père, Tony invente un nouvel élément qui le sauve. Avec Rhodey, il bat Vanko et ses drones.\nPost-générique : l'agent Coulson découvre le marteau de Thor au Nouveau-Mexique.",
+ thor:"Thor, prince d'Asgard arrogant, relance une guerre contre les Géants des glaces. Odin le bannit sur Terre sans ses pouvoirs, et personne ne peut soulever son marteau. Au Nouveau-Mexique, il rencontre la scientifique Jane Foster. Loki découvre qu'il est un Géant des glaces adopté, prend le trône pendant qu'Odin dort et envoie le Destructeur tuer son frère.\nFin : Thor offre sa vie, redevient digne et récupère Mjolnir. Il brise le Bifrost pour empêcher Loki de détruire Jotunheim, et Loki se laisse tomber dans le vide.\nPost-générique : Loki, bien vivant, manipule le professeur Selvig, qui étudie le Tesseract.",
+ cafa:"En 1942, Steve Rogers, jeune homme chétif mais courageux, reçoit le sérum du super-soldat et devient Captain America. Avec son meilleur ami Bucky Barnes, Peggy Carter et Howard Stark, il combat Crâne Rouge et l'HYDRA, qui exploite le Tesseract. Bucky tombe d'un train et est donné pour mort.\nFin : Crâne Rouge disparaît en touchant le Tesseract. Steve écrase l'avion de l'HYDRA dans l'Arctique pour sauver New York, en promettant à Peggy un rendez-vous pour danser. Il se réveille de nos jours, 70 ans plus tard.\nPost-générique : Nick Fury lui confie une mission.",
+ av1:"Loki vole le Tesseract pour ouvrir un portail à une armée extraterrestre, les Chitauris, prêtée par un mystérieux maître. Nick Fury réunit Iron Man, Captain America, Thor, Hulk, Black Widow et Hawkeye, contrôlé un temps par Loki. Loki tue l'agent Coulson, ce qui soude l'équipe.\nFin : bataille de New York. Tony envoie une bombe nucléaire dans le portail et frôle la mort. Loki est arrêté et ramené à Asgard avec le Tesseract.\nPost-générique : on découvre que le maître de l'armée est Thanos.",
+
+ im3:"Après New York, Tony fait des crises d'angoisse et fabrique des dizaines d'armures. Un terroriste, le Mandarin, multiplie les attentats ; c'est en réalité un acteur, Trevor Slattery, engagé par le savant Aldrich Killian, créateur du virus Extremis.\nFin : Tony sauve Pepper et le président, fait exploser ses armures et se fait retirer les éclats de son cœur.\nPost-générique : Tony racontait tout ça à Bruce Banner, qui s'était endormi. Trevor Slattery reviendra dans Shang-Chi et Wonder Man.",
+ thor2:"Jane Foster absorbe l'Éther, arme des Elfes noirs de Malekith, qui est en réalité la Pierre de Réalité. Malekith attaque Asgard et tue Frigga, la mère de Thor et de Loki. Thor fait sortir Loki de prison pour l'aider.\nFin : Loki semble mourir en sauvant Thor, et Malekith est vaincu à Londres. Mais Loki a pris l'apparence d'Odin et règne en secret.\nPost-générique : l'Éther est confié au Collectionneur.",
+ caws:"Steve travaille pour le SHIELD. Nick Fury est attaqué et semble mourir. Avec Natasha et Sam Wilson (Falcon), Steve découvre que l'HYDRA a infiltré le SHIELD depuis des décennies et prépare trois héliporteurs pour éliminer des millions de menaces. Le Soldat de l'hiver, l'assassin qui les traque, est Bucky, lavé du cerveau.\nFin : les héliporteurs sont détruits et le SHIELD s'effondre. Steve refuse de se battre contre Bucky, qui le repêche dans le fleuve avant de disparaître. Fury, vivant, part en Europe.\nPost-générique : on découvre les jumeaux Wanda et Pietro Maximoff, puis Bucky au musée consacré à Captain America.",
+ gotg:"Peter Quill, enlevé sur Terre enfant, vole un orbe convoité par Ronan l'Accusateur, allié de Thanos. Il forme une équipe de bras cassés avec Gamora (fille adoptive de Thanos), Drax, Rocket et Groot. L'orbe contient la Pierre du Pouvoir.\nFin : Groot se sacrifie pour protéger les autres. Quill tient la Pierre avec ses amis et désintègre Ronan. La Pierre est confiée au Nova Corps et un bébé Groot repousse en pot.\nPost-générique : apparition de Howard le canard.",
+ aou:"Tony et Bruce créent Ultron, une IA de maintien de la paix qui décide d'exterminer l'humanité. Ultron recrute les jumeaux Wanda et Pietro Maximoff. Les Avengers lui volent le corps en vibranium qu'il se préparait, et grâce à la Pierre de l'Esprit, à JARVIS et à Thor, la Vision naît.\nFin : Ultron soulève une ville de Sokovie pour la laisser tomber comme une météorite. Pietro meurt, Wanda et la Vision détruisent Ultron. Hulk s'exile, Thor part. Nouvelle équipe : Wanda, Vision, Sam, Rhodey.\nPost-générique : Thanos prend le Gant de l'infini.",
+ antman:"Le cambrioleur Scott Lang, qui veut revoir sa fille Cassie, est recruté par Hank Pym et sa fille Hope pour voler le costume Yellowjacket à Darren Cross, ancien élève de Hank. Le costume Ant-Man permet de rétrécir et de parler aux fourmis.\nFin : Scott rétrécit à l'infini pour arrêter Cross, entre dans le Royaume quantique et parvient à en revenir, contrairement à Janet, la femme de Hank.\nPost-générique : Hope reçoit le costume de la Guêpe ; Steve et Sam ont retrouvé Bucky.",
+
+ cw:"Après un drame à Lagos, l'ONU impose les accords de Sokovie pour contrôler les Avengers. Tony signe, Steve refuse. Bucky est accusé de l'attentat qui tue le roi T'Chaka du Wakanda ; son fils T'Challa (Black Panther) le traque. Le vrai coupable, Helmut Zemo, veut détruire les Avengers de l'intérieur. Tony recrute un jeune Spider-Man, Steve recrute Ant-Man : grande bataille à l'aéroport, où Rhodey est grièvement blessé.\nFin : en Sibérie, Zemo montre que Bucky, sous contrôle, a tué les parents de Tony. Steve et Bucky brisent l'armure de Tony, et Steve abandonne son bouclier. L'équipe est divisée.\nPost-générique : Bucky se fait soigner au Wakanda ; Peter teste son lance-toile.",
+ ds:"Le chirurgien Stephen Strange perd l'usage de ses mains dans un accident. Au Népal, l'Ancien lui enseigne les arts mystiques. Kaecilius veut livrer la Terre à Dormammu, maître de la Dimension noire. Strange se sert de l'Œil d'Agamotto, qui contient la Pierre du Temps.\nFin : Strange enferme Dormammu dans une boucle temporelle jusqu'à ce qu'il renonce. L'Ancien meurt, et Mordo quitte l'ordre, écœuré.\nPost-générique : Thor demande l'aide de Strange pour retrouver Odin ; Mordo commence à voler le pouvoir des sorciers.",
+ gotg2:"Les Gardiens rencontrent Ego, le père de Peter Quill : une planète vivante, un Céleste. Ego veut recouvrir l'univers de lui-même et a tué la mère de Peter. Gamora et sa sœur Nebula règlent leurs comptes, et Yondu se révèle être le vrai père de Peter.\nFin : Peter détruit Ego et perd ses pouvoirs ; Yondu se sacrifie pour le sauver.\nPost-générique : Ayesha crée Adam Warlock, et Groot est devenu un adolescent.",
+ sphc:"Après Civil War, Peter Parker, 15 ans, attend que Tony l'appelle. Il affronte le Vautour (Adrian Toomes), qui vend des armes fabriquées avec la technologie des Chitauris. Après l'accident du ferry, Tony lui reprend son costume.\nFin : Toomes est le père de Liz, la fille qu'aime Peter. Peter l'arrête seul, puis refuse de rejoindre les Avengers. Tante May découvre son identité.\nPost-générique : en prison, Toomes refuse de révéler à Mac Gargan, futur Scorpion, qui est Spider-Man.",
+ rag:"Odin meurt et libère Hela, sa fille aînée et déesse de la Mort, qui brise Mjolnir et s'empare d'Asgard. Thor échoue sur Sakaar, où le Grand Maître l'oblige à combattre Hulk dans l'arène. Avec Loki, Valkyrie et Bruce, il rentre à Asgard.\nFin : Thor découvre qu'il maîtrise la foudre sans marteau, mais perd un œil. Il déclenche le Ragnarök avec le démon Surtur pour détruire Asgard et Hela, et le peuple fuit à bord d'un vaisseau. Loki rejoint son frère.\nPost-générique : un vaisseau gigantesque, celui de Thanos, les intercepte.",
+ bp:"T'Challa devient roi du Wakanda, pays secret et riche en vibranium. Son cousin américain, Erik Killmonger, le défie en duel rituel, le jette d'une cascade et prend le trône pour armer les opprimés du monde entier. Shuri, Nakia, Okoye et M'Baku aident T'Challa, qui a survécu.\nFin : T'Challa tue Killmonger et décide d'ouvrir le Wakanda au monde.\nPost-générique : T'Challa l'annonce à l'ONU ; Bucky se réveille au Wakanda.",
+ iw:"Thanos veut réunir les six Pierres d'Infinité pour effacer la moitié de la vie de l'univers. Il massacre le peuple d'Asgard, tue Loki et Heimdall, et sacrifie Gamora pour la Pierre de l'Âme. Tony, Peter, Strange et les Gardiens l'affrontent sur Titan ; Steve, Black Panther et les autres protègent la Vision au Wakanda. Strange a vu une seule victoire parmi 14 millions d'avenirs et livre la Pierre du Temps.\nFin : Wanda détruit la Pierre de l'Esprit, mais Thanos remonte le temps, tue la Vision et claque des doigts malgré la hache de Thor. La moitié de la vie disparaît, dont Spider-Man, Black Panther, Bucky, Wanda et Groot.\nPost-générique : Nick Fury envoie un signal à Captain Marvel avant de s'effacer.",
+ amw:"Scott, assigné à résidence après Civil War, aide Hank et Hope à sauver Janet, coincée dans le Royaume quantique depuis 30 ans. Ils sont traqués par Ghost (Ava Starr), une femme instable qui veut l'énergie quantique de Janet pour se soigner.\nFin : Janet est sauvée et soulage en partie Ghost.\nPost-générique : Hank, Hope et Janet disparaissent avec le claquement de doigts, et Scott reste bloqué dans le Royaume quantique.",
+ cm:"Dans les années 1990, Vers, guerrière Kree amnésique, s'écrase sur Terre. Avec un jeune Nick Fury, elle découvre qu'elle est Carol Danvers, pilote humaine qui a absorbé l'énergie du Tesseract. Les Skrulls, qu'on lui présentait comme ennemis, sont en fait des réfugiés. Elle retrouve son amie Maria Rambeau et la petite Monica.\nFin : Carol se retourne contre les Kree et part aider les Skrulls. Fury trouve le nom « Avengers ».\nPost-générique : Carol répond à l'appel de Fury et apparaît devant les Avengers survivants.",
+ eg:"Cinq ans après le claquement de doigts. Thanos a détruit les Pierres, et Thor le décapite. Scott sort du Royaume quantique et propose de voyager dans le passé. Les Avengers récupèrent les Pierres en 2012, 2013 et 2014 ; Natasha se sacrifie pour la Pierre de l'Âme, et le Loki de 2012 s'enfuit avec le Tesseract. Hulk claque des doigts : tout le monde revient.\nFin : le Thanos de 2014 attaque, et tous les héros revenus livrent la bataille finale. Tony claque des doigts avec les Pierres et meurt. Steve rapporte les Pierres dans le passé et y reste pour vivre avec Peggy ; âgé, il donne son bouclier à Sam. Thor confie le trône à Valkyrie et part avec les Gardiens.",
+ ffh:"Peter part en voyage scolaire en Europe. Nick Fury lui présente Mysterio (Quentin Beck), soi-disant héros d'une autre Terre qui combat des monstres élémentaires. Peter lui confie les lunettes EDITH léguées par Tony ; Beck est en fait un ancien employé de Stark qui crée des illusions.\nFin : Peter bat Mysterio à Londres et sort avec MJ.\nPost-générique : une vidéo truquée de Mysterio accuse Spider-Man de meurtre et révèle son identité. Puis on découvre que Fury était le Skrull Talos déguisé.",
+
+ wv:"Wanda et la Vision, pourtant mort, vivent comme dans une sitcom à Westview. On comprend que Wanda, en deuil, a enfermé toute une ville dans une réalité qu'elle contrôle, et a créé des jumeaux, Billy et Tommy. Le SWORD, où travaille Monica Rambeau, réactive le corps de la Vision en Vision blanche. La voisine Agnès est la sorcière Agatha Harkness.\nFin : Wanda devient la Sorcière Rouge, bat Agatha et défait son sort : sa Vision et ses enfants disparaissent. La Vision blanche récupère les souvenirs de la Vision et s'envole.\nPost-générique : Wanda étudie le Darkhold et entend ses enfants appeler à l'aide.",
+ fws:"Sam Wilson renonce au bouclier, que le gouvernement confie à John Walker. Sam et Bucky traquent les Flag Smashers, qui refusent le monde d'après le retour des disparus ; Zemo les aide. Ils découvrent Isaiah Bradley, super-soldat noir oublié et maltraité par l'État. Walker tue un homme en public et perd son titre.\nFin : Sam devient officiellement Captain America. La comtesse Valentina de Fontaine recrute Walker comme U.S. Agent. Sharon Carter, secrètement le Power Broker, est réhabilitée.",
+ loki1:"Le Loki de 2012, en fuite avec le Tesseract, est arrêté par la TVA, qui protège la ligne temporelle sacrée. L'agent Mobius le recrute pour traquer un autre variant : Sylvie, une Loki. Ils découvrent que les agents de la TVA sont des variants effacés de leur mémoire, et voyagent jusqu'au bout du temps.\nFin : Celui qui demeure, un variant de Kang, explique qu'il a mis fin à une guerre entre univers et que ses variants reviendront s'il meurt. Sylvie le tue et le multivers se ramifie. Loki revient dans une TVA où personne ne le reconnaît.",
+ bw:"Après Civil War, Natasha retrouve sa famille de couverture russe : sa sœur Yelena Belova, Alexeï (Red Guardian) et Melina. Ensemble, ils détruisent la Chambre Rouge de Dreykov, qui contrôle chimiquement des Veuves noires, dont Taskmaster, sa propre fille Antonia.\nFin : les Veuves sont libérées et Dreykov meurt.\nPost-générique : sur la tombe de Natasha, Valentina de Fontaine dit à Yelena que Clint Barton est responsable de sa mort.",
+ whatif:"Le Gardien (Uatu) observe des réalités alternatives : Peggy Carter devient Captain Carter, T'Challa devient Star-Lord, un virus zombie dévaste la Terre, Strange bascule dans le mal, et Ultron gagne avec les Pierres d'Infinité. Le Gardien réunit des héros de plusieurs univers, les Gardiens du multivers, pour l'arrêter.\nFin : les saisons 2 et 3 enchaînent d'autres variantes, avec Captain Carter comme fil rouge, et se concluent sur le sort du Gardien lui-même.",
+ sc:"Shaun, voiturier à San Francisco, est en réalité Shang-Chi, fils de Wenwu, chef millénaire des Dix Anneaux. Wenwu croit entendre la voix de sa femme morte, Li, prisonnière du village caché de Ta Lo, et veut le raser. Shang-Chi, son amie Katy et sa sœur Xialing défendent Ta Lo. Trevor Slattery, le faux Mandarin, est retenu chez Wenwu.\nFin : la voix était celle du Rôdeur des ténèbres, une créature qui dévore les âmes. Wenwu meurt en léguant ses anneaux à Shang-Chi.\nPost-générique : Wong, Bruce Banner et Carol Danvers découvrent que les anneaux envoient un signal on ne sait où. Xialing prend la tête des Dix Anneaux.",
+ eter:"Les Éternels, êtres immortels envoyés il y a 7 000 ans par le Céleste Arishem, protègent l'humanité des Déviants. Ils apprennent que leur vraie mission est de laisser éclore le Céleste Tiamut au cœur de la Terre, ce qui la détruirait. Ikaris et Sprite trahissent l'équipe.\nFin : Sersi pétrifie Tiamut, dont le corps géant émerge de l'océan Indien : c'est l'Île Céleste, d'où vient l'adamantium de Brave New World. Arishem emmène Sersi, Kingo et Phastos pour les juger.\nPost-générique : Eros, frère de Thanos, apparaît ; Dane Whitman touche l'épée d'ébène et la voix de Blade l'interpelle.",
+ hawk:"À Noël, Clint Barton veut rentrer chez lui, mais Kate Bishop, jeune archère, enfile son ancien costume de Ronin et attire la mafia des survêtements. Maya Lopez (Echo) veut venger son père, tué par Ronin. Yelena, persuadée que Clint a tué Natasha, le traque.\nFin : Clint convainc Yelena de la vérité. Le chef de la mafia est Wilson Fisk (le Caïd), battu par Kate puis abattu par Maya ; il survit. Clint rentre pour Noël, et Kate devient sa partenaire.",
+ nwh:"Mysterio a révélé l'identité de Peter. Peter demande à Doctor Strange un sort pour que le monde l'oublie, mais il le perturbe : des méchants d'autres univers arrivent (le Bouffon vert, Docteur Octopus, Electro, l'Homme-Sable, le Lézard). Peter veut les soigner au lieu de les renvoyer mourir, et le Bouffon vert tue tante May.\nFin : les Spider-Man de Tobey Maguire et d'Andrew Garfield le rejoignent et les méchants sont guéris. Pour refermer le multivers, Strange fait oublier Peter Parker au monde entier, MJ et Ned compris. Peter recommence seul.\nPost-générique : Eddie Brock repart dans son univers en laissant un morceau du symbiote.",
+ mk:"Steven Grant, vendeur au British Museum, découvre qu'il partage son corps avec Marc Spector, mercenaire et avatar du dieu égyptien Khonshu. Arthur Harrow veut libérer la déesse Ammit pour juger les humains avant leurs crimes. Layla, la femme de Marc, les aide.\nFin : Layla devient l'avatar de la déesse Taweret (Scarlet Scarab), et Ammit est vaincue.\nPost-générique : une troisième personnalité, Jake Lockley, tue Harrow pour le compte de Khonshu.",
+ mom:"America Chavez, une ado capable de voyager entre les univers, est poursuivie. Strange découvre que la menace est Wanda, devenue la Sorcière Rouge grâce au Darkhold : elle veut voler le pouvoir d'America pour rejoindre ses enfants dans un autre univers. Sur Terre-838, Strange est jugé par les Illuminati (le Professeur X de Patrick Stewart, Reed Richards, Captain Carter, Black Bolt, Maria Rambeau en Captain Marvel), que Wanda massacre. On découvre les incursions : des collisions entre univers qui les détruisent.\nFin : Wanda voit ses enfants terrifiés par elle, détruit le Darkhold et fait s'écrouler le mont Wundagore sur elle. Strange garde un troisième œil.\nPost-générique : la sorcière Clea l'emmène réparer une incursion qu'il a provoquée.",
+ msm:"Kamala Khan, lycéenne fan de Captain Marvel, reçoit un bracelet de son arrière-grand-mère qui éveille ses pouvoirs. Elle découvre que sa famille est liée aux Clandestins, des êtres d'une autre dimension, et remonte le temps jusqu'à la Partition de l'Inde en 1947.\nFin : Kamala protège son ami Kamran du Département du contrôle des dommages. Son ami Bruno découvre qu'elle porte une mutation génétique : elle est mutante.\nPost-générique : elle échange sa place avec Carol Danvers, ce qui mène à The Marvels.",
+ lt:"Gorr, armé de la Nécrolame, tue les dieux pour venger la mort de sa fille. Thor, perdu depuis Endgame, retrouve Jane Foster, atteinte d'un cancer, devenue Mighty Thor grâce à un Mjolnir reconstitué qui l'affaiblit. Avec Valkyrie et Korg, ils demandent de l'aide à Zeus, qui refuse ; Thor lui vole sa foudre.\nFin : Gorr atteint Éternité, qui exauce un vœu. Jane meurt dans les bras de Thor. Gorr choisit de ressusciter sa fille, Love, et meurt en la confiant à Thor, qui l'élève.\nPost-générique : Zeus, vivant, envoie son fils Hercule tuer Thor ; Jane arrive au Valhalla.",
+ shehulk:"L'avocate Jennifer Walters est contaminée par le sang de son cousin Bruce Banner et devient She-Hulk. Elle dirige un service juridique pour surhumains, avec des clients comme l'Abomination ou Wong, et croise Daredevil. Un groupe misogyne, Intelligencia, mené par Todd, veut voler son sang.\nFin : Jen brise le quatrième mur, entre dans les studios Marvel et réécrit sa fin avec K.E.V.I.N., l'IA qui décide des histoires. Bruce revient avec son fils, Skaar.",
+ wbn:"À la mort d'Ulysses Bloodstone, célèbre chasseur de monstres, des chasseurs s'affrontent dans son manoir pour gagner la Pierre de sang. La proie est le monstre Man-Thing, prénommé Ted. Jack Russell, venu sauver Ted, est un loup-garou. Elsa Bloodstone, la fille rebelle, l'aide.\nFin : Jack se transforme et tue les chasseurs. Elsa récupère la Pierre et le manoir, et l'épargne.",
+ wf:"T'Challa meurt d'une maladie. Les États-Unis cherchent du vibranium, et l'étudiante Riri Williams invente un détecteur. Namor, roi du peuple sous-marin de Talokan, exige que le Wakanda lui livre Riri, puis attaque. La reine Ramonda meurt. Shuri recrée l'herbe-cœur, devient la nouvelle Black Panther et affronte Namor.\nFin : Shuri épargne Namor et fait la paix ; Namor y voit un allié pour une future guerre contre le monde de la surface.\nPost-générique : Nakia a eu un fils avec T'Challa, Toussaint, dont le nom wakandais est T'Challa.",
+ gotghs:"Pour remonter le moral de Peter Quill, Mantis et Drax vont sur Terre lui chercher son idole, Kevin Bacon, comme cadeau de Noël. Les Gardiens ont racheté Knowhere.\nFin : Kevin Bacon, d'abord enlevé, finit par fêter Noël avec eux. Mantis révèle à Peter qu'elle est sa demi-sœur, fille d'Ego elle aussi.",
+
+ quant:"Scott, Hope, Cassie, Hank et Janet sont aspirés dans le Royaume quantique. Janet y avait aidé Kang le Conquérant, un variant exilé par ses semblables, avant de le trahir. Kang a besoin des particules Pym pour s'échapper. Darren Cross est devenu M.O.D.O.K.\nFin : Scott et Hope battent Kang, qui disparaît dans le cœur de son moteur.\nPost-générique : le Conseil des Kang se réunit ; Loki et Mobius observent Victor Timely en 1901. Marvel a depuis abandonné Kang au profit de Fatalis.",
+ gotg3:"Adam Warlock blesse gravement Rocket. Pour le sauver, les Gardiens affrontent le Maître de l'évolution, le savant qui a créé Rocket, et on découvre le passé tragique de Rocket et de ses amis animaux. Gamora, la variante de 2014, vit désormais avec les Ravageurs.\nFin : les Gardiens sauvent des enfants et des animaux, et Rocket devient chef de l'équipe. Le groupe se sépare : Peter rentre sur Terre voir son grand-père, Mantis part seule, Nebula et Drax restent sur Knowhere.\nPost-générique : nouvelle équipe menée par Rocket, puis l'annonce « Star-Lord reviendra ».",
+ si:"Des Skrulls rebelles menés par Gravik infiltrent les gouvernements de la Terre pour provoquer une guerre mondiale. Nick Fury revient de l'espace. Gravik tue Maria Hill puis Talos. On apprend que Rhodey est remplacé par un Skrull depuis longtemps. G'iah, la fille de Talos, obtient tous les pouvoirs des héros grâce à l'ADN de l'Harvest.\nFin : G'iah tue Gravik. Fury part dans l'espace avec Varra, sa femme skrull. Le président américain déclare la guerre aux extraterrestres.",
+ loki2:"La TVA est en crise, et Loki glisse involontairement dans le temps. Avec Mobius, Sylvie et l'ingénieur Ouroboros, il découvre que le Métier temporel, qui tisse les lignes du temps, va exploser sous la multiplication des branches. Victor Timely, variant de Celui qui demeure, tente de le réparer et y laisse la vie.\nFin : Loki apprend à maîtriser ses sauts, revit les événements en boucle et comprend qu'aucune solution technique ne marche. Il détruit le Métier et tient lui-même toutes les lignes du temps : assis sur un trône au bout du temps, il devient le gardien de l'arbre du multivers. La TVA surveille désormais les variants de Kang.",
+ marvels:"Les pouvoirs de Carol Danvers, Monica Rambeau et Kamala Khan s'entremêlent : elles échangent de place dès qu'elles s'en servent. Dar-Benn, chef des Kree, utilise un bracelet quantique pour ouvrir des failles et voler les ressources d'autres planètes, pour venger son monde.\nFin : Dar-Benn est vaincue, mais Monica reste piégée dans un autre univers. Elle s'y réveille au côté de sa mère Maria, qui y est Binary, et du Fauve (Kelsey Grammer) : un univers des X-Men. Kamala recrute Kate Bishop pour former une équipe de jeunes héros.",
+ echo:"Maya Lopez, sourde et amputée d'une jambe, se cache en Oklahoma après avoir tiré sur le Caïd. Elle renoue avec sa famille choctaw et sa grand-mère. Fisk la retrouve et veut faire d'elle son héritière.\nFin : Maya puise dans la force de ses ancêtres et confronte Fisk à ses propres traumatismes, ce qui le fait renoncer.\nPost-générique : Fisk décide de se présenter à la mairie de New York, ce qui mène à Daredevil : Born Again.",
+ dw:"Wade Wilson rêve d'être un Avenger et se fait recaler. La TVA, menée par M. Paradox, veut détruire son univers, car son pilier, Logan, est mort (dans Logan). Deadpool recrute un autre Wolverine, « le pire de tous ». Envoyés dans le Vide, ils croisent Cassandra Nova, sœur jumelle de Xavier, ainsi qu'Elektra, Blade, X-23 et Gambit (Channing Tatum). Johnny Storm, joué par Chris Evans, est tué.\nFin : Wade et Logan bloquent la machine de Paradox au péril de leur vie, et Cassandra est vaincue. L'univers de Deadpool est sauvé, et Logan y reste.\nGénérique : hommage à toute l'ère Fox.",
+ agatha:"Agatha Harkness, prisonnière du sort de Wanda depuis WandaVision, est libérée par un ado mystérieux, Teen. Ils réunissent un groupe de sorcières pour parcourir la Route des sorcières, censée exaucer un vœu. Teen est en réalité Billy Maximoff, le fils de Wanda, réincarné dans le corps d'un ado. Rio Vidal, l'ex d'Agatha, est la Mort.\nFin : Agatha meurt et revient en fantôme aux côtés de Billy, qui part chercher son frère Tommy.",
+ yfns:"Dans un univers à part, Peter Parker est mordu par une araignée sortie d'un portail et devient Spider-Man. Son mentor n'est pas Tony Stark mais Norman Osborn. Peter fréquente Nico Minoru, Amadeus Cho, Lonnie Lincoln et Harry Osborn, et affronte Otto Octavius.\nFin de saison 1 : un voyage dans le temps explique l'origine de ses pouvoirs. Tante May rend visite en prison à Richard Parker, le père de Peter, toujours vivant. Norman prépare son planeur.",
+ ddba1:"Matt Murdock raccroche le costume après la mort de Foggy, tué par Bullseye. Wilson Fisk, qui prétend s'être rangé, est élu maire de New York. Matt affronte un tueur en série, Muse, et recroise Frank Castle (le Punisher). Fisk crée une brigade de policiers pour traquer les justiciers.\nFin : Fisk déclare la loi martiale et interdit les justiciers. Matt réunit Karen et ses alliés pour lui reprendre la ville.\nPost-générique : le Punisher, enfermé dans une prison secrète de Fisk, s'évade.",
+ bnw:"Sam Wilson est le nouveau Captain America, avec Joaquin Torres en Falcon. Thaddeus Ross, devenu président, veut un traité mondial sur l'adamantium découvert sur l'Île Céleste. À la Maison-Blanche, Isaiah Bradley tire sur Ross, contrôlé à son insu. Derrière tout ça : Samuel Sterns (le Leader), qui manipule des gens à distance pour se venger de Ross.\nFin : Sterns pousse Ross à bout, et Ross se transforme en Hulk rouge à Washington. Sam le calme. Ross démissionne et part en prison, au Raft. Sam accepte de reformer les Avengers.\nPost-générique : Sterns prévient Sam que d'autres Terres arrivent et que le monde se battra pour l'Île Céleste.",
+ tb:"Valentina de Fontaine, directrice de la CIA menacée de destitution, envoie Yelena, John Walker, Ghost et Taskmaster s'entretuer pour effacer les preuves. Taskmaster meurt. Les survivants découvrent Bob, cobaye du projet Sentry, et s'allient à Bucky et Red Guardian. Bob devient Sentry, presque aussi puissant qu'un dieu, puis le Void, son côté sombre, qui fait disparaître les New-Yorkais dans l'ombre.\nFin : Yelena entre dans l'esprit de Bob, et l'équipe l'aide à vaincre sa noirceur en le serrant dans ses bras. Valentina les présente au monde comme les « nouveaux Avengers ».\nPost-générique : 14 mois plus tard, Sam leur conteste le nom, et un vaisseau venu d'une autre dimension, celui des 4 Fantastiques, entre dans leur univers.",
+ ironheart:"Riri Williams, renvoyée du MIT, rentre à Chicago avec une IA, N.A.T.A.L.I.E., inspirée de sa meilleure amie morte, Natalie. Pour financer son armure, elle participe aux braquages de Parker Robbins (The Hood), dont la cape est magique. Joe, un membre du groupe, se révèle être Ezekiel Stane.\nFin : Riri bat Parker. Elle rencontre Mephisto (Sacha Baron Cohen), à l'origine des pouvoirs de The Hood, qui lui propose de ramener Natalie en chair et en os. Riri lui serre la main : Natalie revient, mais des veines noires apparaissent sur le bras de Riri.",
+ eow:"Anthologie animée en quatre épisodes : les Hatut Zeraze, agents secrets du Wakanda, récupèrent à travers les siècles des objets en vibranium sortis du pays, de la Crète antique vers 1260 avant notre ère jusqu'à la Chine, en croisant un ancien Iron Fist.\nFin : le dernier épisode, en 1896, relie ces missions à l'avenir du Wakanda, et à la hache en vibranium que Killmonger vole au musée au début de Black Panther.",
+ mz:"Dans l'univers de What If où un virus zombie a ravagé la Terre, cinq ans plus tard, des survivants (Kamala Khan, Kate Bishop, Yelena, Red Guardian, Riri Williams…) tentent de rejoindre la résistance au Kamar-Taj, poursuivis par les héros zombifiés. La Reine des morts, une Wanda zombie, veut le pouvoir de Kamala.\nFin : la plupart des héros meurent ou sont transformés. Kamala se retrouve piégée dans le monde onirique de Wanda, et la série se termine sur la Reine des morts, menaçante.",
+
+ ff:"Sur une Terre rétro-futuriste (Terre-828), les 4 Fantastiques protègent le monde depuis quatre ans, et Sue est enceinte. Le Surfer d'argent annonce la venue de Galactus, qui veut dévorer la planète et leur propose de l'épargner en échange de leur bébé, Franklin, dont il sent le pouvoir cosmique. Ils refusent. Franklin naît dans l'espace.\nFin : à New York, ils attirent Galactus dans un piège pour le téléporter au loin. Sue le repousse de toutes ses forces et meurt, mais Franklin la ressuscite. Le Surfer d'argent se retourne contre son maître et l'entraîne dans le portail.\nPost-générique : quelques mois plus tard, Sue découvre Fatalis, de dos, masque à la main, penché sur Franklin.",
+ wm:"Simon Williams, acteur qui galère à Los Angeles, cache qu'il a des super-pouvoirs, car les surhumains sont mal vus à Hollywood. Il auditionne pour le remake d'un vieux film de super-héros, Wonder Man, et se lie d'amitié avec Trevor Slattery, l'ancien faux Mandarin. Mais Trevor l'espionne pour le Département du contrôle des dommages (DODC).\nFin : Simon accepte ses pouvoirs, liés à l'énergie ionique, et fait évader Trevor de la prison du DODC, à un prix élevé pour lui. Le DODC devient un ennemi déclaré. Pas de scène post-générique.",
+ ddba2:"Fisk règne sur New York par la loi martiale et la chasse aux justiciers. Matt et ses alliés résistent, Bullseye reste une menace et Karen Page finit jugée lors d'un procès suivi par toute la ville.\nFin : pendant ce procès télévisé, Matt révèle publiquement qu'il est Daredevil et finit en prison. Fisk accepte un accord qui lui fait quitter la mairie sans répondre de ses crimes. Heather Glenn reprend le rôle de Muse, son ancien bourreau. Pas de scène post-générique ; les Defenders sont attendus en saison 3.",
+ spbnd:"Quatre ans après No Way Home, Peter Parker, oublié de tous, protège New York incognito. Une jeune télépathe, Jean Grey, prend le contrôle de passants et de criminels, comme le Scorpion, puis de Bruce Banner dont elle désactive l'inhibiteur, pour attaquer les sites du Département du contrôle des dommages. Spider-Man doit s'allier au Punisher.\nFin : le vrai méchant est Bill Metzger, patron du DODC, qui a menti à Peter et dont les expériences ont tué Sara, la sœur de Jean. Peter, grièvement blessé, sort Jean de sa rage ; elle le maintient en vie le temps que Frank Castle l'emmène à l'hôpital. Le sort de Strange semble se fissurer : Ned paraît se souvenir de Peter.\nPost-générique : le traqueur de Spider-Man créé par Ned repère un signal dans l'espace. « Spider-Man reviendra. »",
+ vq:"La Vision blanche, amnésique, retrouve peu à peu qui elle est. Elle protège Tommy Maximoff, le fils de Wanda réincarné dans le corps de Thomas Shepherd, poursuivi par Paladin. Pour le sauver, Vision libère Ultron, enfermé dans son esprit, qui s'allie à une autre IA, Jocasta. Vision affronte enfin son deuil de Wanda, retrouve son apparence d'origine et accepte Tommy comme son fils.\nFin : le vrai méchant est Virgil Horton. Jocasta et Virgil meurent ; Vision aussi, avant que Billy et Tommy le ramènent à la vie avec leurs pouvoirs. Vision raisonne Ultron, qui survit.\nPost-générique : un retour sur Wanda sous le mont Wundagore, puis Ultron tenant un appareil qui contient la conscience de Jocasta."
+};
 const GR={x:'Les X-Men de la Fox',1:'Phase 1',2:'Phase 2',3:'Phase 3',4:'Phase 4',5:'Phase 5',6:'Phase 6'};
 const GO=['x',1,2,3,4,5,6];
 const LV={4:'Indispensable',3:'Recommandé',2:'Utile',1:'Facultatif'};
@@ -280,20 +371,24 @@ const hrs=m=>m<60?m+' min':Math.round(m/60)+' h';
 const note=r=>r==null?'—':r.toFixed(1).replace('.',',');
 const KT={f:'Film',s:'Série',p:'Épisode spécial'};
 
-let st={seen:{},ui:{par:'conseille',sort:'sortie',type:'tout',hide:false,q:''}};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s.seen==='object')st={seen:s.seen||{},ui:{...st.ui,...(s.ui||{})}}}catch(e){}
+let st={seen:{},read:{},ui:{par:'conseille',sort:'sortie',type:'tout',hide:false,q:''}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s.seen==='object')st={seen:s.seen||{},read:s.read||{},ui:{...st.ui,...(s.ui||{})}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const minI=()=>(PAR.find(p=>p.k===st.ui.par)||PAR[1]).min;
 const inPar=x=>x.i>=minI();
 const seen=id=>!!st.seen[id];
+const read=id=>!!st.read[id];
+const done=id=>seen(id)||read(id);
+const open=new Set();
 
 /* Synchronisation avec le compte (quand la page est ouverte sur claude.ai) */
-let dbc=null,uid=null,synced=false,pend={};
-const chain={};
-const put=(id,on)=>{
-  if(!dbc){pend[id]=on;return}
-  const ref=dbc.doc('data/users/'+uid+'/'+id);
-  chain[id]=(chain[id]||Promise.resolve()).then(()=>on?ref.set({id,seen:true,at:Date.now()}):ref.delete()).catch(()=>{});
+let dbc=null,uid=null;
+const pend=new Set(),chain={};
+const write=(id,data)=>{const ref=dbc.doc('data/users/'+uid+'/'+id);chain[id]=(chain[id]||Promise.resolve()).then(()=>data?ref.set(data):ref.delete()).catch(()=>{})};
+const put=id=>{
+  if(!dbc){pend.add(id);return}
+  const s=seen(id),r=read(id);
+  write(id,(s||r)?{id,seen:s,read:r,at:Date.now()}:null);
 };
 (async()=>{try{
   const c=window.claude;if(!c||!c.use)return;
@@ -303,19 +398,21 @@ const put=(id,on)=>{
   db.collection('data/users/'+id).onSnapshot(snap=>{
     const cache=!!(snap.metadata&&snap.metadata.fromCache);
     if(cache&&!snap.docs.length)return;
-    const ids={};let meta=false;
-    snap.docs.forEach(d=>{const x=d.data()||{};const k=x.id||d.id;if(k==='_meta'){meta=true;return}if(x.seen)ids[k]=x.at||1});
+    const ss={},rr={},todo=[];let meta=false;
+    snap.docs.forEach(d=>{const x=d.data()||{};const k=x.id||d.id;if(k==='_meta'){meta=true;return}if(x.seen)ss[k]=x.at||1;if(x.read)rr[k]=x.at||1});
     if(!dbc){
       if(cache)return;
       dbc=db;uid=id;
       if(!meta){
-        Object.keys(st.seen).forEach(k=>{if(!ids[k]){ids[k]=st.seen[k];put(k,true)}});
-        put('_meta',true);
+        for(const k in st.seen)if(!ss[k]){ss[k]=st.seen[k];todo.push(k)}
+        for(const k in st.read)if(!rr[k]){rr[k]=st.read[k];todo.push(k)}
+        write('_meta',{id:'_meta',v:1});
       }
-      Object.entries(pend).forEach(([k,on])=>{if(on)ids[k]=Date.now();else delete ids[k];put(k,on)});
-      pend={};
+      pend.forEach(k=>{if(st.seen[k])ss[k]=st.seen[k];else delete ss[k];if(st.read[k])rr[k]=st.read[k];else delete rr[k];todo.push(k)});
+      pend.clear();
     }
-    st.seen=ids;save();synced=true;
+    st.seen=ss;st.read=rr;save();
+    [...new Set(todo)].forEach(put);
     $('saveSt').textContent='Sauvegarde : synchronisée avec ton compte Claude et sur cet appareil.';
     if(st.ui.hide)list();paint();
   },()=>{});
@@ -328,18 +425,27 @@ function par(){
 }
 function rows(){
   const q=norm(st.ui.q.trim());
-  let a=D.filter(x=>inPar(x)&&(st.ui.type==='tout'||(st.ui.type==='s'?x.k==='s':x.k!=='s'))&&(!q||norm(x.t).includes(q))&&!(st.ui.hide&&seen(x.id)));
+  let a=D.filter(x=>inPar(x)&&(st.ui.type==='tout'||(st.ui.type==='s'?x.k==='s':x.k!=='s'))&&(!q||norm(x.t).includes(q))&&!(st.ui.hide&&done(x.id)));
   if(st.ui.sort==='imp')a.sort((p,q)=>q.i-p.i||p.o-q.o);
   else if(st.ui.sort==='note')a.sort((p,q)=>(q.r??0)-(p.r??0)||p.o-q.o);
   else a.sort((p,q)=>GO.indexOf(p.g)-GO.indexOf(q.g)||p.o-q.o);
   return a;
 }
+const rbTxt=id=>read(id)?'Rattrapé grâce au résumé ✓':'Marquer comme rattrapé';
+function spoHTML(x){
+  const t=S[x.id];
+  const ps=t?t.split('\n').map(p=>'<p>'+esc(p).replace(/^(Fin de saison 1|Fin|Post-générique|Générique) :/,'<b>$1 :</b>')+'</p>').join(''):'<p>Pas encore de résumé pour ce titre.</p>';
+  return `<p class="warn">Spoilers : toute l'histoire, fin et scènes post-générique comprises.</p>${ps}<button type="button" class="btn rb" data-read="${x.id}" aria-pressed="${read(x.id)}">${rbTxt(x.id)}</button>`;
+}
 function row(x){
   const meta=[x.y,KT[x.k]+(x.e?' · '+x.e+' ép.':''),(x.k==='s'?'≈ ':'')+dur(x.m)].map(esc).join(' · ');
-  return `<li class="row i${x.i}${seen(x.id)?' v':''}" id="r-${x.id}" data-id="${x.id}">
+  const o=open.has(x.id);
+  return `<li class="row i${x.i}${seen(x.id)?' v':''}${read(x.id)?' r':''}" id="r-${x.id}" data-id="${x.id}">
 <label class="chk"><input type="checkbox" id="c-${x.id}" data-id="${x.id}"${seen(x.id)?' checked':''} aria-label="Vu : ${esc(x.t)}"><span></span></label>
-<div><h3>${esc(x.t)}</h3><p class="meta"><span>${meta}</span>${x.d?'<span class="dp">Liste Disney+</span>':''}</p><p class="why">${esc(x.w)}</p></div>
-<div class="side"><span class="lvl" title="Importance pour Doomsday"><i></i><i></i><i></i><i></i>${LV[x.i]}</span><span class="imdb${x.r==null?' na':''}" title="Note IMDb approximative"><b>${note(x.r)}</b>IMDb</span></div></li>`;
+<div><h3>${esc(x.t)}</h3><p class="meta"><span>${meta}</span>${x.d?'<span class="dp">Liste Disney+</span>':''}<span class="rl">Résumé lu</span></p><p class="why">${esc(x.w)}</p>
+<button type="button" class="sb" id="b-${x.id}" data-spo="${x.id}" aria-expanded="${o}" aria-controls="s-${x.id}">${o?'Masquer le résumé':'Résumé avec spoilers'}</button></div>
+<div class="side"><span class="lvl" title="Importance pour Doomsday"><i></i><i></i><i></i><i></i>${LV[x.i]}</span><span class="imdb${x.r==null?' na':''}" title="Note IMDb approximative"><b>${note(x.r)}</b>IMDb</span></div>
+<div class="spo" id="s-${x.id}"${o?'':' hidden'}>${o?spoHTML(x):''}</div></li>`;
 }
 function list(){
   const a=rows();let h='',g=null;
@@ -348,67 +454,85 @@ function list(){
       h+=`<li class="grp"><h2>${GR[g]}</h2><span>${Math.min(...ys)} – ${Math.max(...ys)}</span></li>`}
     h+=row(x);
   });
-  $('list').innerHTML=h||`<li class="empty">Rien à afficher avec ces filtres.${st.ui.hide?' Tout est vu ici : bravo !':''}</li>`;
+  $('list').innerHTML=h||`<li class="empty">Rien à afficher avec ces filtres.${st.ui.hide?' Tout est rattrapé ici : bravo !':''}</li>`;
 }
 function paint(){
-  const a=D.filter(inPar),v=a.filter(x=>seen(x.id));
-  const tot=a.reduce((s,x)=>s+x.m,0),left=a.filter(x=>!seen(x.id)).reduce((s,x)=>s+x.m,0);
-  const ess=D.filter(x=>x.i===4),essV=ess.filter(x=>seen(x.id)).length;
+  const a=D.filter(inPar),dn=a.filter(x=>done(x.id)),nr=dn.filter(x=>!seen(x.id)).length;
+  const tot=a.reduce((s,x)=>s+x.m,0),left=a.filter(x=>!done(x.id)).reduce((s,x)=>s+x.m,0);
+  const ess=D.filter(x=>x.i===4),essD=ess.filter(x=>done(x.id)).length;
   const pct=tot?Math.round((tot-left)/tot*100):0;
   $('figs').innerHTML=`
-<div class="fig"><span>Vus dans ce parcours</span><b>${v.length}<em> / ${a.length}</em></b></div>
+<div class="fig"><span>Rattrapés</span><b>${dn.length}<em> / ${a.length}</em></b>${nr?`<small>dont ${nr} par résumé</small>`:''}</div>
 <div class="fig"><span>Temps restant</span><b>${left?'≈ '+hrs(left):'0 h'}</b></div>
 <div class="fig"><span>Progression</span><b>${pct}<em> %</em></b></div>
-<div class="fig"><span>Indispensables vus</span><b>${essV}<em> / ${ess.length}</em></b></div>`;
-  $('strip').innerHTML=a.map(x=>`<i class="i${x.i}${seen(x.id)?' v':''}" data-id="${x.id}" style="flex-grow:${x.m}" title="${esc(x.t)}"></i>`).join('');
-  $('capL').textContent=`Ton marathon : ${hrs(tot)} au total, de gauche à droite dans l'ordre de sortie.`;
-  const n=a.find(x=>!seen(x.id));
-  $('next').innerHTML=n?`<div class="t"><span>Prochain à regarder</span><a href="#r-${n.id}" data-go="${n.id}">${esc(n.t)} (${n.y})</a></div><button class="btn p" type="button" data-mark="${n.id}">Marquer comme vu</button>`
+<div class="fig"><span>Indispensables</span><b>${essD}<em> / ${ess.length}</em></b></div>`;
+  $('strip').innerHTML=a.map(x=>`<i class="i${x.i}${seen(x.id)?' v':read(x.id)?' rd':''}" data-id="${x.id}" style="flex-grow:${x.m}" title="${esc(x.t)}"></i>`).join('');
+  $('capL').textContent=`Ton marathon : ${hrs(tot)} au total, de gauche à droite dans l'ordre de sortie. Rayé : rattrapé par résumé.`;
+  const n=a.find(x=>!done(x.id));
+  $('next').innerHTML=n?`<div class="t"><span>Prochain à rattraper</span><a href="#r-${n.id}" data-go="${n.id}">${esc(n.t)} (${n.y})</a></div><button class="btn" type="button" data-sum="${n.id}">Lire le résumé</button><button class="btn p" type="button" data-mark="${n.id}">Marquer comme vu</button>`
     :`<div class="t"><span>Parcours terminé</span><a href="#c-doomsday">Tu es à jour : direction le cinéma pour Doomsday.</a></div>`;
-  document.querySelectorAll('#list .row').forEach(r=>{const on=seen(r.dataset.id);r.classList.toggle('v',on);const c=r.querySelector('input');if(c.checked!==on)c.checked=on});
+  document.querySelectorAll('#list .row').forEach(r=>{const id=r.dataset.id,on=seen(id);r.classList.toggle('v',on);r.classList.toggle('r',read(id));
+    const c=r.querySelector('.chk input');if(c.checked!==on)c.checked=on;
+    const b=r.querySelector('.rb');if(b){b.setAttribute('aria-pressed',read(id));b.textContent=rbTxt(id)}});
   $('c-doomsday').checked=seen('doomsday');
 }
 function all(){par();list();paint();
   $('q').value=st.ui.q;$('sort').value=st.ui.sort;$('type').value=st.ui.type;$('hide').checked=st.ui.hide;}
 
 /* Actions */
-function setSeen(id,on){
-  if(on)st.seen[id]=Date.now();else delete st.seen[id];
-  save();put(id,on);
-  if(st.ui.hide&&byId[id]){const r=$('r-'+id);if(r&&on){const nx=r.nextElementSibling?.querySelector?.('input');list();paint();if(nx)$(nx.id)?.focus();return}}
+function changed(id){
+  save();put(id);
+  const r=$('r-'+id);
+  if(st.ui.hide&&r&&done(id)){const nx=r.nextElementSibling?.querySelector?.('.chk input');list();paint();if(nx)$(nx.id)?.focus();return}
   paint();
 }
-function go(id){const r=$('r-'+id);if(!r)return;r.scrollIntoView({block:'center'});r.classList.add('hl');setTimeout(()=>r.classList.remove('hl'),1600);r.querySelector('input')?.focus({preventScroll:true})}
+function setSeen(id,on){if(on)st.seen[id]=Date.now();else delete st.seen[id];changed(id)}
+function setRead(id,on){if(on)st.read[id]=Date.now();else delete st.read[id];changed(id)}
+function spo(id,on){
+  const b=$('b-'+id),p=$('s-'+id);if(!b||!p)return;
+  on=on??!open.has(id);
+  if(on){open.add(id);p.innerHTML=spoHTML(byId[id]);p.hidden=false}else{open.delete(id);p.hidden=true;p.innerHTML=''}
+  b.setAttribute('aria-expanded',on);b.textContent=on?'Masquer le résumé':'Résumé avec spoilers';
+}
+function show(id){if(!$('r-'+id)){st.ui.q='';st.ui.type='tout';st.ui.hide=false;save();all()}}
+function go(id,el){const r=$('r-'+id);if(!r)return;r.scrollIntoView({block:el?'start':'center'});r.classList.add('hl');setTimeout(()=>r.classList.remove('hl'),1600);(el||r.querySelector('.chk input'))?.focus({preventScroll:true})}
 let msgT;
 const msg=t=>{$('msg').textContent=t;clearTimeout(msgT);msgT=setTimeout(()=>$('msg').textContent='',5000)};
-let undoSeen=null,toastT;
-const toast=t=>{$('toastT').textContent=t;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;undoSeen=null},7000)};
+let undo=null,toastT;
+const toast=t=>{$('toastT').textContent=t;$('toast').hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').hidden=true;undo=null},7000)};
 
 document.addEventListener('change',e=>{
   const c=e.target;
-  if(c.matches('#list input[type=checkbox]'))setSeen(c.dataset.id,c.checked);
+  if(c.matches('#list .chk input'))setSeen(c.dataset.id,c.checked);
   else if(c.id==='c-doomsday')setSeen('doomsday',c.checked);
+});
+$('list').addEventListener('click',e=>{
+  const s=e.target.closest('[data-spo]');if(s){spo(s.dataset.spo);return}
+  const r=e.target.closest('[data-read]');if(r){const id=r.dataset.read;setRead(id,!read(id))}
 });
 $('par').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.ui.par=b.dataset.p;save();all()});
 $('q').addEventListener('input',e=>{st.ui.q=e.target.value;save();list();paint()});
 $('sort').addEventListener('change',e=>{st.ui.sort=e.target.value;save();list();paint()});
 $('type').addEventListener('change',e=>{st.ui.type=e.target.value;save();list();paint()});
 $('hide').addEventListener('change',e=>{st.ui.hide=e.target.checked;save();list();paint()});
-$('strip').addEventListener('click',e=>{const i=e.target.closest('i');if(!i)return;
-  if(!$('r-'+i.dataset.id)){st.ui.q='';st.ui.type='tout';st.ui.hide=false;save();all()}go(i.dataset.id)});
+$('strip').addEventListener('click',e=>{const i=e.target.closest('i');if(!i)return;show(i.dataset.id);go(i.dataset.id)});
 $('next').addEventListener('click',e=>{
   const m=e.target.closest('[data-mark]');if(m){setSeen(m.dataset.mark,true);return}
-  const a=e.target.closest('[data-go]');if(a){e.preventDefault();if(!$('r-'+a.dataset.go)){st.ui.q='';st.ui.type='tout';st.ui.hide=false;save();all()}go(a.dataset.go)}
+  const s=e.target.closest('[data-sum]');if(s){const id=s.dataset.sum;show(id);spo(id,true);go(id,$('b-'+id));return}
+  const a=e.target.closest('[data-go]');if(a){e.preventDefault();show(a.dataset.go);go(a.dataset.go)}
 });
 $('copy').addEventListener('click',async()=>{
-  const t=JSON.stringify({rattrapageDoomsday:1,vus:Object.keys(st.seen)});
+  const t=JSON.stringify({rattrapageDoomsday:1,vus:Object.keys(st.seen),resumes:Object.keys(st.read)});
   try{await navigator.clipboard.writeText(t);msg('Sauvegarde copiée : colle-la où tu veux pour la garder.')}
   catch(e){$('imp').value=t;$('imp').closest('details').open=true;$('imp').select();msg('Copie automatique refusée : le texte est sélectionné ci-dessous, copie-le à la main.')}
 });
 $('doImp').addEventListener('click',()=>{
-  try{const o=JSON.parse($('imp').value);const ids=(o.vus||[]).filter(k=>byId[k]||k==='doomsday');
-    if(!ids.length)throw 0;
-    ids.forEach(k=>{if(!st.seen[k]){st.seen[k]=Date.now();put(k,true)}});save();list();paint();$('imp').value='';msg(ids.length+' titres importés.')}
+  try{const o=JSON.parse($('imp').value);const ok=k=>byId[k]||k==='doomsday';
+    const v=(o.vus||[]).filter(ok),r=(o.resumes||[]).filter(k=>byId[k]);
+    if(!v.length&&!r.length)throw 0;
+    v.forEach(k=>{if(!st.seen[k]){st.seen[k]=Date.now();put(k)}});
+    r.forEach(k=>{if(!st.read[k]){st.read[k]=Date.now();put(k)}});
+    save();list();paint();$('imp').value='';msg((v.length+r.length)+' titres importés.')}
   catch(e){msg('Ce texte ne ressemble pas à une sauvegarde. Recopie-le en entier.')}
 });
 let armed=false,armT;
@@ -416,16 +540,19 @@ $('reset').addEventListener('click',()=>{
   const b=$('reset');
   if(!armed){armed=true;b.classList.add('on');b.textContent='Confirmer : tout décocher';armT=setTimeout(()=>{armed=false;b.classList.remove('on');b.textContent='Tout décocher'},4000);return}
   clearTimeout(armT);armed=false;b.classList.remove('on');b.textContent='Tout décocher';
-  undoSeen={...st.seen};Object.keys(st.seen).forEach(k=>put(k,false));st.seen={};save();list();paint();
+  undo={seen:{...st.seen},read:{...st.read}};
+  const ids=new Set([...Object.keys(st.seen),...Object.keys(st.read)]);
+  st.seen={};st.read={};ids.forEach(put);save();list();paint();
   toast('Tout est décoché.');
 });
-$('undo').addEventListener('click',()=>{if(!undoSeen)return;st.seen=undoSeen;Object.keys(undoSeen).forEach(k=>put(k,true));undoSeen=null;save();list();paint();$('toast').hidden=true});
+$('undo').addEventListener('click',()=>{if(!undo)return;st.seen=undo.seen;st.read=undo.read;
+  new Set([...Object.keys(st.seen),...Object.keys(st.read)]).forEach(put);undo=null;save();list();paint();$('toast').hidden=true});
 
-addEventListener('claude:export',e=>e.detail.setRows('#list',D.map(x=>({Titre:x.t,'Année':String(x.y),Type:KT[x.k],'Durée':dur(x.m),Importance:LV[x.i],'Note IMDb':note(x.r),'Liste Disney+':x.d?'oui':'non',Vu:seen(x.id)?'oui':'non','Pourquoi':x.w}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',D.map(x=>({Titre:x.t,'Année':String(x.y),Type:KT[x.k],'Durée':dur(x.m),Importance:LV[x.i],'Note IMDb':note(x.r),'Liste Disney+':x.d?'oui':'non',Vu:seen(x.id)?'oui':'non','Résumé lu':read(x.id)?'oui':'non','Pourquoi':x.w,'Résumé (spoilers)':(S[x.id]||'').replace(/\n/g,' ')}))));
 
 const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>({ui:st.ui}));
-const boot=d=>{if(d&&d.ui)st.ui={...st.ui,...d.ui};all()};
+if(hot&&hot.snapshot)hot.snapshot(()=>({ui:st.ui,open:[...open]}));
+const boot=d=>{if(d&&d.ui)st.ui={...st.ui,...d.ui};if(d&&Array.isArray(d.open))d.open.forEach(k=>byId[k]&&open.add(k));all()};
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data||{});
 }
 </script>
